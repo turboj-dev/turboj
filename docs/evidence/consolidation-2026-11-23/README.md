@@ -51,4 +51,4 @@ The new test now uses existing NativeWindowTestSupport foreground recovery and c
 
 ## Scope and delivery
 
-Physical keyboard layouts, IME and VoiceOver remain postponed. Live paid-cloud inference was not exercised. No website deployment, unrelated example edits or production publication is part of this consolidation. Hosted CI and commit/push references are recorded after delivery rather than inferred from local results.
+Physical keyboard layouts, IME and VoiceOver remain postponed. Live paid-cloud inference was not exercised. No website deployment, unrelated example edits or production publication is part of this consolidation. Source commit `263e53fa2f26dd47c14c477d1df46a3f2ce952fd` pushed to `origin/main`. Hosted source run: [45141890637](https://github.com/turboj-dev/turboj/actions/runs/45141890637). Later documentation-only pushes may supersede that run through workflow concurrency; consult the run tied to the final delivery SHA. Remote results are not inferred from local checks. JDK17 and package command logs are retained as `jdk17-followup-output.txt` and `package-output.txt`.

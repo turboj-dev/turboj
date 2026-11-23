@@ -1,0 +1,5 @@
+Build receipt verify: /Users/luca/Workspace/turboj/app/target/build-receipt.json
+target/editor-consolidation-2026-11-23/TurboJ.app: replacing existing signature
+Build receipt package: target/editor-consolidation-2026-11-23/TurboJ.package-receipt.json
+Build receipt verify-package: target/editor-consolidation-2026-11-23/TurboJ.package-receipt.json
+Created target/editor-consolidation-2026-11-23/TurboJ.app (ad-hoc signed local build; not Developer ID signed or notarized).
