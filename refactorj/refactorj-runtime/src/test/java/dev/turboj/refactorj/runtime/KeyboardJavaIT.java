@@ -34,6 +34,55 @@ class KeyboardJavaIT {
         }
         @Override public void close() { engine.close(); }
     }
+    @Test void variableNamesFollowResolvedTypeAndDeclarationContext() throws Exception {
+        for (String declaration : List.of("void f(){ CreditBureau | }", "void f(){ CreditBureau |; }", "CreditBureau |;", "void f(CreditBureau |) {}", "void f(){ CreditBureau cr|; }")) {
+            String marked = "class CreditBureau {} class C { " + declaration + " }";
+            int at = marked.indexOf('|'); String source = marked.replace("|", "");
+            try (var f = new Fixture(source)) {
+                var proposals = f.api.complete(f.context, at).proposals();
+                assertTrue(proposals.stream().anyMatch(p -> p.text().equals("creditBureau")), proposals.toString());
+                assertTrue(proposals.stream().allMatch(p -> p.detail().startsWith("Variable name for")), proposals.toString());
+            }
+        }
+    }
+    @Test void variableNamesAvoidEnclosingLocalsAndFieldsAndKeepPrefix() throws Exception {
+        String marked = "class CreditBureau {} class C { CreditBureau creditBureau; void f(){ CreditBureau bureau=null; { CreditBureau cr|; } }}";
+        try (var f = new Fixture(marked.replace("|",""))) {
+            var proposals = f.api.complete(f.context, marked.indexOf('|')).proposals();
+            assertFalse(proposals.isEmpty());
+            assertTrue(proposals.stream().allMatch(p -> p.text().startsWith("cr") && !p.text().equals("creditBureau") && !p.text().equals("bureau")), proposals.toString());
+        }
+    }
+    @Test void variableNamesDoNotInventUnresolvedTypesOrExpressionDeclarations() throws Exception {
+        for (String marked : List.of("class C { MissingType |; }", "class C { void f(){ System.out.println( |); }}", "class C { // CreditBureau |\n }")) {
+            try (var f = new Fixture(marked.replace("|",""))) {
+                assertTrue(f.api.complete(f.context,marked.indexOf('|')).proposals().stream().noneMatch(p -> p.detail().startsWith("Variable name for")));
+            }
+        }
+    }
+    @Test void streamLambdaMemberCompletionResolvesInferredStringAndFiltersPrefix() throws Exception {
+        for (String prefix : List.of("", "s", "str")) {
+            String source = "import java.util.*; import java.util.stream.*; class C { void f() { "
+                    + "List<String> technologies = Arrays.asList(\" Java \", null); "
+                    + "List<String> result = technologies.stream().filter(Objects::nonNull)"
+                    + ".map(string -> string." + prefix + ").collect(Collectors.toList()); }}";
+            try (var f = new Fixture(source)) {
+                int at = source.indexOf("string." ) + "string.".length() + prefix.length();
+                var proposals = f.api.complete(f.context, at).proposals();
+                assertTrue(proposals.stream().anyMatch(p -> p.text().equals("strip()")), proposals.toString());
+                assertTrue(proposals.stream().allMatch(p -> p.text().startsWith(prefix)), proposals.toString());
+            }
+        }
+    }
+    @Test void argumentCompletionFindsLocalsParametersAndEnclosingScope() throws Exception {
+        String source = "class C { String namedField; void f(String namedParameter) { "
+                + "String nonNullValues = \"value\"; { System.out.println(n); } } }";
+        try (var f = new Fixture(source)) {
+            var proposals = f.api.complete(f.context, source.indexOf("println(n") + "println(n".length()).proposals();
+            for (String name : List.of("nonNullValues", "namedParameter", "namedField"))
+                assertTrue(proposals.stream().anyMatch(p -> p.text().equals(name)), name + ": " + proposals);
+        }
+    }
     @Test void expansionFollowsActualAstAndIncludesUnsavedSource() throws Exception {
         String source = "class C { int f(int n) { return Math.abs(n + 1); } }";
         try (var f = new Fixture(source)) {
@@ -60,6 +109,38 @@ class KeyboardJavaIT {
         try (var f = new Fixture("class C {}")) {
             var stale = new JavaIntelligence.Context(f.context.file(), "class Different {}", 2, Map.of(), List.of(root), List.of(), 1);
             assertThrows(IllegalArgumentException.class, () -> f.api.editStructure(stale, 0, 0, Edit.CONSTRUCTOR));
+        }
+    }
+    @Test void blockMoveFromMethodBodyMovesWholeDeclarationAndCaret() throws Exception {
+        String source = "class C {\n /** decision */ private enum Decision { OK }\n /** evaluate */ public static Decision evaluate(float score,float risk) { return Decision.OK; }\n void main(){ System.out.println(evaluate(1,0)); }\n}";
+        try (var f = new Fixture(source)) {
+            int at = source.indexOf("return Decision.OK") + "return Decision.".length();
+            var result = f.api.editStructure(f.context,at,at,Edit.MOVE_BLOCK_UP);
+            String changed = f.apply(result); compile(changed);
+            assertTrue(changed.indexOf("/** evaluate */") < changed.indexOf("/** decision */"));
+            assertEquals(changed.indexOf("return Decision.OK") + "return Decision.".length(), result.caret());
+            assertEquals(result.caret(), result.anchor()); assertTrue(result.warnings().isEmpty());
+            assertFalse(f.api.editStructure(f.context,at,at,Edit.MOVE_STATEMENT_UP).applicable(), "statement movement must not silently move a method");
+        }
+    }
+    @Test void blockMoveFromEnumConstantMovesWholeEnumWithoutReorderingConstants() throws Exception {
+        String source = "class C {\n static class CreditBureau { float getScore(int id){return .8f;} }\n static class FraudService { float getRisk(int id){return .1f;} }\n // decision α\n private static enum Decision { OK, REJECTED }\n static Decision evaluate(float score,float risk){return Decision.OK;}\n}";
+        for (Edit direction : List.of(Edit.MOVE_BLOCK_UP, Edit.MOVE_BLOCK_DOWN)) try (var f = new Fixture(source)) {
+            int at = source.indexOf("OK,") + 2;
+            var result = f.api.editStructure(f.context,at,at,direction);
+            String changed = f.apply(result); compile(changed);
+            assertTrue(changed.contains("// decision α\n private static enum Decision { OK, REJECTED }"));
+            assertEquals(changed.indexOf("OK,") + 2,result.caret());
+            if (direction == Edit.MOVE_BLOCK_UP) assertTrue(changed.indexOf("enum Decision") < changed.indexOf("class FraudService"));
+            else assertTrue(changed.indexOf("enum Decision") > changed.indexOf("static Decision evaluate"));
+        }
+    }
+    @Test void blockMoveFromLambdaStaysInsideItsOwningType() throws Exception {
+        String source = "class C { class Inner { void first(){} void second(){ Runnable r=()->{System.out.println(42);}; r.run();} } void outer(){} }";
+        try (var f = new Fixture(source)) {
+            String changed = f.apply(f.edit(Edit.MOVE_BLOCK_UP,"println")); compile(changed);
+            assertTrue(changed.indexOf("void second") < changed.indexOf("void first"));
+            assertTrue(changed.indexOf("class Inner") < changed.indexOf("void second"));
         }
     }
     @Test void methodMovePreservesRuntimeAndAttachedComments() throws Exception {

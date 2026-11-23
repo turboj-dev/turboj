@@ -1,0 +1,27 @@
+{
+  "jarSha256": "eed41adaeef8082490ec5c9666745f3e9b8b5c6d9056636167103558410aa682",
+  "checks": [
+    {
+      "name": "DiagnosticHoverSmoke",
+      "command": [
+        "java",
+        "--enable-native-access=ALL-UNNAMED",
+        "-cp",
+        "app/target/test-classes:app/target/turboj-app.jar",
+        "dev.turboj.app.DiagnosticHoverSmoke"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "AutomaticCompletionSmoke",
+      "command": [
+        "java",
+        "--enable-native-access=ALL-UNNAMED",
+        "-cp",
+        "app/target/test-classes:app/target/turboj-app.jar",
+        "dev.turboj.app.AutomaticCompletionSmoke"
+      ],
+      "exitCode": 1
+    }
+  ]
+}

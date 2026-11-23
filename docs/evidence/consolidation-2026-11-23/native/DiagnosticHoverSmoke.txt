@@ -1,0 +1,1 @@
+PASS real Swing diagnostic tooltip visible; generic text escaped; Monokai foreground/background preserved; no system pointer movement

@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-19",
+  "behavior": "Move Code Block at a collapsed caret selects the nearest non-enum-constant BodyDeclaration. Move Statement retains statement-level semantics; explicit ranges retain whole-statement/member checks. Existing safety checks and transaction/caret mapping reused.",
+  "menu": "Code > Move Code",
+  "bindings": "Existing CommandJ IDs and bindings unchanged; Ctrl+Cmd+K then D,C up / D,M down unless customized.",
+  "tests": [
+    {
+      "name": "dev.turboj.refactorj.runtime.KeyboardJavaIT",
+      "tests": "42",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "dev.turboj.app.MenuLayoutTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "dev.turboj.app.KeyboardDefaultsTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "native": {
+    "command": "java --enable-native-access=ALL-UNNAMED -cp app/target/test-classes:app/target/turboj-app.jar dev.turboj.app.CodeBlockMovementSmoke",
+    "exitCode": 0,
+    "result": "PASS enum and evaluate method moved from inside body; CommandJ shortcuts; comments, caret, compile, Undo/Redo and reverse movement",
+    "method": "Isolated native TurboFrame; user CompletableFuture example with class renamed C for test compiler; real JDT, synthetic Swing keyboard events, no system mouse."
+  },
+  "limits": [
+    "Not a full reactor rerun.",
+    "No physical keyboard/VoiceOver validation.",
+    "Semantic moves retain existing restrictions; effectful statement reordering still requires preview and unsafe lifetime/initialization changes remain rejected."
+  ]
+}

@@ -25,9 +25,35 @@ final class EvaluationSafety {
                 ASTNode statement=declaration.getParent();if(!(statement instanceof VariableDeclarationStatement)||!(statement.getParent() instanceof Block block))throw new IllegalArgumentException("Initializer evaluation order cannot be established");
                 int index=block.statements().indexOf(statement);if(index+1>=block.statements().size())throw new IllegalArgumentException("Initializer has no immediately following use");
                 ASTNode next=(ASTNode)block.statements().get(index+1);int use=references.getFirst().start();
-                if(use<next.getStartPosition()||use>=next.getStartPosition()+next.getLength()||!(next instanceof ReturnStatement ret)||!(ret.getExpression() instanceof SimpleName))throw new IllegalArgumentException("Inlining would move a side effect across another expression or statement");
+                if(use<next.getStartPosition()||use>=next.getStartPosition()+next.getLength()||!firstEvaluation(NodeFinder.perform(workspace.ast(inline.location().file()),use,0),next))throw new IllegalArgumentException("Inlining would move a side effect across another expression or statement");
             }
         }
+    }
+    /** Accept only an unconditional first evaluation in the adjacent statement. */
+    private static boolean firstEvaluation(ASTNode use, ASTNode statement) {
+        if (!(use instanceof SimpleName)) return false;
+        ASTNode child = use;
+        while (child != statement) {
+            ASTNode parent = child.getParent();
+            if (parent instanceof ParenthesizedExpression) { /* evaluation unchanged */ }
+            else if (parent instanceof MethodInvocation call) {
+                if (child != call.getExpression()) {
+                    int argument = call.arguments().indexOf(child);
+                    if (argument < 0 || call.getExpression() != null && !pure(call.getExpression())) return false;
+                    for (int i = 0; i < argument; i++) if (!pure((Expression) call.arguments().get(i))) return false;
+                    // Conversion of a preceding local could unbox and throw before the initializer.
+                    var binding = call.resolveMethodBinding();
+                    if (binding == null) return false;
+                    for (int i = 0; i < argument; i++) {
+                        var type = ((Expression) call.arguments().get(i)).resolveTypeBinding();
+                        var parameters = binding.getParameterTypes();
+                        if (i >= parameters.length || type == null || parameters[i].isPrimitive() && !type.isPrimitive()) return false;
+                    }
+                }
+            } else if (!(parent instanceof ReturnStatement || parent instanceof ExpressionStatement)) return false;
+            child = parent;
+        }
+        return true;
     }
     private static void checkSignature(ChangeSignature request,LtkWorkspace workspace)throws JavaModelException{
         IJavaElement selected=workspace.select(request.location());if(!(selected instanceof IMethod method))return;

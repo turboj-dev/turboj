@@ -1,0 +1,4 @@
+PASS typed dot and filtered strip
+Exception in thread "main" java.lang.AssertionError: type-derived name after space
+	at dev.turboj.app.AutomaticCompletionSmoke.await(AutomaticCompletionSmoke.java:93)
+	at dev.turboj.app.AutomaticCompletionSmoke.main(AutomaticCompletionSmoke.java:68)

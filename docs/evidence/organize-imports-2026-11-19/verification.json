@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-19",
+  "scope": "Organize Imports unique candidates and ambiguous-choice workflow",
+  "contract": {
+    "request": "OrganizeImports(location, choices); choices maps simple type name to qualified type name; one-argument constructor and missing JSON choices remain compatible.",
+    "unresolved": "Conflicted plan, no edits; import.choice diagnostics contain qualified candidate names and missing-name source ranges. No parsing of an error message or arbitrary application-side import injection.",
+    "application": "Selections are checked against fresh JDT candidates. Source capture is checked before reopening preparation. Existing preview/transaction/undo path retained."
+  },
+  "semantic": {
+    "command": "./mvnw -q -o -pl refactorj/refactorj-runtime -Dtest=ModernizationIT test",
+    "exitCode": 0,
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "reportSha256": "26afd93e7997a7e9a64cf9e6b3297c799333b5454bf3ea4cf35620d48c9947f9",
+    "cases": [
+      "Function.identity in Collectors.toMap: chosen java.util.function.Function, transformed source compiles",
+      "ArrayList unique candidate",
+      "Date and List ambiguity returns candidate identities without edits",
+      "Both java.sql.Date and java.util.Date choices accepted and compiled",
+      "Unavailable chosen type leaves unresolved choices, no edits",
+      "Existing refactoring transaction round-trips retained"
+    ]
+  },
+  "native": {
+    "command": "java --enable-native-access=ALL-UNNAMED -cp app/target/test-classes:app/target/turboj-app.jar dev.turboj.app.OrganizeImportsSmoke",
+    "exitCode": 0,
+    "result": "PASS real Organize Imports: ambiguity list, Escape cancellation, keyboard preview/apply, transaction Undo, unique import without chooser",
+    "method": "Isolated profile/project, real JDT and TurboFrame, CommandJ invocation, injected Swing keys and focus traversal, Monokai. No system mouse input."
+  },
+  "artifactSha256": "dd59f81f66885edb452f6ccc54d61eb51ad04cc493d7c7d23f246558624dc9dc",
+  "limitations": [
+    "No full-reactor rerun this turn.",
+    "Native verification uses injected keys, not physical keyboard or VoiceOver.",
+    "Source-changed guard inspected; not separately exercised by native harness.",
+    "No commit, push or deployment."
+  ]
+}

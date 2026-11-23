@@ -322,6 +322,10 @@ public final class RefactoringController implements AutoCloseable {
                 notice.accept("Source changed while preparing; no edits applied");
                 return;
             }
+            if (value instanceof Requests.OrganizeImports organize && prepared.plan().diagnostics().stream()
+                    .anyMatch(d -> d.code().equals("import.choice"))) {
+                chooseImports(organize, prepared); return;
+            }
             if (unchanged(prepared.plan())) {
                 notice.accept(prepared.plan().operation() == Operation.ORGANIZE_IMPORTS
                         ? "Imports are already organized" : "Nothing to change");
@@ -329,6 +333,48 @@ public final class RefactoringController implements AutoCloseable {
             }
             showPreview(prepared);
         }));
+    }
+
+    private void chooseImports(Requests.OrganizeImports request, Prepared prepared) {
+        if (preview != null) preview.dispose();
+        var dialog = new EmbeddedDialog(owner, "Organize Imports — Choose types", false);
+        preview = dialog;
+        var form = new JPanel(new GridLayout(0, 2, 8, 8));
+        form.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+        var grouped = new LinkedHashMap<String, SortedSet<String>>();
+        for (var diagnostic : prepared.plan().diagnostics()) if (diagnostic.code().equals("import.choice")) {
+            var at = diagnostic.location();
+            String name = prepared.plan().before().source(at.file()).text().substring(at.start(), at.end());
+            grouped.computeIfAbsent(name, ignored -> new TreeSet<>()).add(diagnostic.message());
+        }
+        var fields = new LinkedHashMap<String, JComboBox<String>>();
+        grouped.forEach((name, candidates) -> {
+            var field = new JComboBox<>(candidates.toArray(String[]::new));
+            field.setName("organize-import-" + name);
+            field.getAccessibleContext().setAccessibleName("Import for " + name);
+            var label = new JLabel(name); label.setLabelFor(field);
+            form.add(label); form.add(field); fields.put(name, field);
+        });
+        JButton proceed = new JButton("Preview imports"), cancel = new JButton("Cancel");
+        proceed.setName("organize-imports-preview");
+        proceed.addActionListener(event -> {
+            if (!sameCapture(prepared.capture(), host.capture())) {
+                dialog.dispose(); notice.accept("Source changed while choosing imports; invoke Organize Imports again"); return;
+            }
+            var choices = new LinkedHashMap<>(request.choices());
+            fields.forEach((name, field) -> choices.put(name, (String) field.getSelectedItem()));
+            dialog.dispose();
+            showPreparation(new Requests.OrganizeImports(request.location(), choices));
+        });
+        cancel.addActionListener(event -> dialog.dispose());
+        var actions = new JPanel(new FlowLayout(FlowLayout.RIGHT)); actions.add(cancel); actions.add(proceed);
+        var body = new JPanel(new BorderLayout()); body.add(new JScrollPane(form), BorderLayout.CENTER);
+        body.add(actions, BorderLayout.SOUTH); dialog.setContentPane(body);
+        dialog.getRootPane().setDefaultButton(proceed); escape(dialog);
+        dialog.pack(); dialog.setSize(Math.min(Math.max(580, dialog.getWidth()), owner.getWidth()),
+                Math.min(dialog.getHeight(), Math.max(200, owner.getHeight() - 80)));
+        dialog.setLocationRelativeTo(owner); dialog.setVisible(true);
+        if (!fields.isEmpty()) fields.values().iterator().next().requestFocusInWindow();
     }
 
     public void showPreview(Prepared prepared) {

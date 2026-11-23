@@ -1,0 +1,4 @@
+Driver restores owned application's foreground; component focus is not assigned
+PASS typed dot and filtered strip
+PASS type-derived variable name after space, prefix, Tab, Undo
+PASS automatic lambda String members; rapid prefix filtering; Enter/Tab; Undo; Escape; preference defaults/persistence; manual completion while disabled

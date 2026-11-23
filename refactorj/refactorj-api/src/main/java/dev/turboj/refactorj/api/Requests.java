@@ -2,6 +2,7 @@ package dev.turboj.refactorj.api;
 
 import dev.turboj.refactorj.api.Model.Location;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /** Typed operation inputs. Identifiers are validated in their resolved Java context by the engine. */
@@ -81,7 +82,11 @@ public final class Requests {
     public record SwitchToExpression(Location location) implements Request { public Operation operation() { return Operation.SWITCH_TO_EXPRESSION; } }
     public record TypeToVar(Location location) implements Request { public Operation operation() { return Operation.TYPE_TO_VAR; } }
     public record VarToType(Location location) implements Request { public Operation operation() { return Operation.VAR_TO_TYPE; } }
-    public record OrganizeImports(Location location) implements Request { public Operation operation() { return Operation.ORGANIZE_IMPORTS; } }
+    public record OrganizeImports(Location location, Map<String, String> choices) implements Request {
+        public OrganizeImports(Location location) { this(location, Map.of()); }
+        public OrganizeImports { choices = choices == null ? Map.of() : Map.copyOf(choices); }
+        public Operation operation() { return Operation.ORGANIZE_IMPORTS; }
+    }
     public record AddImport(Location location, String qualifiedName, boolean isStatic) implements Request { public Operation operation() { return Operation.ADD_IMPORT; } }
     public record RemoveImport(Location location) implements Request { public Operation operation() { return Operation.REMOVE_IMPORT; } }
     public record ImplementMethods(Location location, List<String> methodIds) implements Request {

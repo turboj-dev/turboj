@@ -381,12 +381,58 @@ public final class SharedJavaIntelligence implements JavaIntelligence {
     @Override public CompletionResult completeSmart(Context context, int offset) {
         return complete(context, offset, true);
     }
+    private List<Completion> declarationNames(Context context, Prefix prefix) {
+        // A bare identifier probe preserves declaration grammar; the ordinary method-call probe does not.
+        if (prefix.start() == 0 || !Character.isWhitespace(context.source().charAt(prefix.start() - 1))) return List.of();
+        String before = context.source().substring(0, prefix.start()).stripTrailing();
+        if (before.isEmpty()) return List.of();
+        char last = before.charAt(before.length() - 1);
+        if (!Character.isJavaIdentifierPart(last) && last != '>' && last != ']') return List.of();
+        String probe = context.source().substring(0, prefix.start()) + MARKER + context.source().substring(prefix.end());
+        Parsed parsed = parse(context, probe, "variable-name");
+        SimpleName marker = nameAt(parsed.unit(), prefix.start());
+        if (marker == null || !MARKER.equals(marker.getIdentifier()) || !marker.isDeclaration()
+                || !(marker.getParent() instanceof VariableDeclaration declaration)
+                || !(marker.resolveBinding() instanceof IVariableBinding variable)) return List.of();
+        ITypeBinding type = variable.getType();
+        if (type == null || type.isRecovered() || type.isAnonymous()) return List.of();
+        int kind = org.eclipse.jdt.core.NamingConventions.VK_LOCAL;
+        if (declaration instanceof SingleVariableDeclaration) kind = org.eclipse.jdt.core.NamingConventions.VK_PARAMETER;
+        if (variable.isField()) kind = Modifier.isStatic(variable.getModifiers())
+                ? Modifier.isFinal(variable.getModifiers()) ? org.eclipse.jdt.core.NamingConventions.VK_STATIC_FINAL_FIELD
+                : org.eclipse.jdt.core.NamingConventions.VK_STATIC_FIELD : org.eclipse.jdt.core.NamingConventions.VK_INSTANCE_FIELD;
+        Set<String> excluded = new HashSet<>();
+        var members = new ArrayList<Candidate>();
+        addMembers(enclosingType(marker), enclosingType(marker), false, members, new HashSet<>());
+        for (var candidate : members) if (candidate.binding() instanceof IVariableBinding) excluded.add(candidate.binding().getName());
+        parsed.unit().accept(new ASTVisitor() {
+            @Override public boolean visit(SimpleName name) {
+                if (name != marker && name.isDeclaration() && name.resolveBinding() instanceof IVariableBinding binding) {
+                    ASTNode scope = variableScope(name);
+                    if (!binding.isField() && scope != null && contains(scope, marker.getStartPosition())) excluded.add(binding.getName());
+                }
+                return true;
+            }
+        });
+        String base = (type.isArray() ? type.getElementType() : type).getErasure().getName();
+        String[] suggested = org.eclipse.jdt.core.NamingConventions.suggestVariableNames(kind,
+                org.eclipse.jdt.core.NamingConventions.BK_TYPE_NAME, base, workspace.javaProject(context.file()),
+                type.getDimensions(), excluded.toArray(String[]::new), true);
+        return Arrays.stream(suggested).filter(name -> name.startsWith(prefix.value()) && !excluded.contains(name))
+                .distinct().map(name -> new Completion(prefix.start(), prefix.end(), name, name.length(),
+                        name, "Variable name for " + type.getQualifiedName(), List.of())).toList();
+    }
+
     private CompletionResult complete(Context context, int offset, boolean smart) {
         long started = System.nanoTime();
         if (offset < 0 || offset > context.source().length()) return emptyCompletion(started);
         Prefix prefix = prefix(context.source(), offset);
-        if (!isCode(context.source(), offset) || (!prefix.member() && prefix.value().isEmpty()))
-            return emptyCompletion(started);
+        if (!isCode(context.source(), offset)) return emptyCompletion(started);
+        if (!prefix.member()) {
+            List<Completion> names = declarationNames(context, prefix);
+            if (!names.isEmpty()) return new CompletionResult(names, System.nanoTime() - started);
+            if (prefix.value().isEmpty()) return emptyCompletion(started);
+        }
         if (!prefix.member() && prefix.start() > 0 && context.source().charAt(prefix.start() - 1) == '@')
             return new CompletionResult(annotationCompletions(context, prefix), System.nanoTime() - started);
         String after = context.source().substring(prefix.end()).stripLeading();

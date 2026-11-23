@@ -115,6 +115,34 @@ class ModernizationIT {
         compile(output);
     }
 
+    @Test void organizesFunctionIdentityInStreamCollector() throws Exception {
+        String source = "import java.util.List; import java.util.Map; import java.util.stream.Collectors; "
+                + "class C { void f(){ List<String> words=List.of(\"java\",\"spring\",\"java\"); "
+                + "Map<String,Integer> counts=words.stream().collect(Collectors.toMap(Function.identity(), string -> 1, Integer::sum)); }}";
+        var first = plan(source,"Function",OrganizeImports::new);
+        if (!first.valid()) {
+            assertTrue(first.diagnostics().stream().allMatch(d -> d.code().equals("import.choice")), first.diagnostics().toString());
+            assertTrue(first.diagnostics().stream().anyMatch(d -> d.message().equals("java.util.function.Function")));
+            assertTrue(first.edits().isEmpty());
+        }
+        String output = transform(source,"Function",at -> new OrganizeImports(at, Map.of("Function","java.util.function.Function")));
+        assertTrue(output.contains("import java.util.function.Function;")); compile(output);
+    }
+    @Test void ambiguousImportsReturnChoicesWithoutEditsAndValidateSelections() throws Exception {
+        String source = "class C { Date date; List<String> names; }";
+        var first = plan(source,"Date",OrganizeImports::new);
+        assertFalse(first.valid()); assertTrue(first.edits().isEmpty());
+        assertTrue(first.diagnostics().stream().allMatch(d -> d.code().equals("import.choice")), first.diagnostics().toString());
+        assertTrue(first.diagnostics().stream().anyMatch(d -> d.message().equals("java.util.Date")));
+        assertTrue(first.diagnostics().stream().anyMatch(d -> d.message().equals("java.sql.Date")));
+        var invalid = plan(source,"Date",at -> new OrganizeImports(at, Map.of("Date","not.available.Date")));
+        assertFalse(invalid.valid()); assertTrue(invalid.edits().isEmpty());
+        for (String type : List.of("java.util.Date","java.sql.Date")) {
+            String output = transform(source,"Date",at -> new OrganizeImports(at, Map.of("Date",type,"List","java.util.List")));
+            assertTrue(output.contains("import " + type + ";")); compile(output);
+        }
+    }
+
     @Test void addsResolvedImportOnly() throws Exception {
         String output = transform("class C { List<String> names; }", "List", location -> new AddImport(location, "java.util.List", false));
         assertTrue(output.contains("import java.util.List;"));

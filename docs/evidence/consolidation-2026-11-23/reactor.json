@@ -1,0 +1,1006 @@
+{
+  "command": "./mvnw -B -ntp install",
+  "exitCode": 0,
+  "logSha256": "841d45fba9fdadd4d405dfcb7ab3adb5cc0ce9035ccab74cb86f681f6658d420",
+  "suiteCount": 142,
+  "tests": 996,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 2,
+  "suites": [
+    {
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.javafmt.parser.JdtJavaParserTest"
+    },
+    {
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.javafmt.core.JavaFormatterTest"
+    },
+    {
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.javafmt.cli.CliTest"
+    },
+    {
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.core.CommandRegistryTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.keymap.ProfileSwitchTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.keymap.CompleteDefaultsTest"
+    },
+    {
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.keymap.KeymapTest"
+    },
+    {
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.keymap.KeyboardAuditTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.palette.CommandSearchTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.swing.AsciiTextNavigationTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.swing.OverlayHostTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.swing.AsciiComboKeyboardTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.swing.AsciiTreeKeyboardTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.swing.SwingBridgeTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.swing.AsciiSurfaceTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.commandj.swing.PaletteDispatchTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.api.EditComposerTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.api.SourceInventoryTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.transactions.NativeMetadataTest"
+    },
+    {
+      "tests": "21",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.transactions.WorkspaceTransactionsTest"
+    },
+    {
+      "tests": "24",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.runtime.ModernizationIT"
+    },
+    {
+      "tests": "25",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.runtime.ExtendedClassicIT"
+    },
+    {
+      "tests": "42",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.runtime.KeyboardJavaIT"
+    },
+    {
+      "tests": "23",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.runtime.ClassicIT"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.runtime.SymbolIdentityIT"
+    },
+    {
+      "tests": "49",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.runtime.QuickActionsIT"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.runtime.RuntimeLifecycleIT"
+    },
+    {
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.runtime.UsageNavigationIT"
+    },
+    {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.runtime.SemanticPropertiesIT"
+    },
+    {
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.cli.ProtocolTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.cli.RefactorIntegrationIT"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.lsp.LspIntegrationIT"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.mcp.McpProtocolTest"
+    },
+    {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.mcp.McpIntegrationIT"
+    },
+    {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactorj.formatj.GeneratedCodeFormatterTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.turbotest.TestEngineTest"
+    },
+    {
+      "tests": "25",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.mavenj.core.DefaultMavenJTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.mavenj.core.RepositoryPolicyTest"
+    },
+    {
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.mavenj.workspace.PomEditsTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.mavenj.workspace.PomFilesTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.mavenj.workspace.MavenLifecycleTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.mavenj.workspace.ToolchainsTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.mavenj.workspace.MetadataWatcherTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.mavenj.cli.MainTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.mavenj.mcp.McpServerTest"
+    },
+    {
+      "tests": "15",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ai.AIProviderTest"
+    },
+    {
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ai.CompletionValidationTest"
+    },
+    {
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ai.AIProtocolTest"
+    },
+    {
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ai.local.LocalModelManagerTest"
+    },
+    {
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ai.FallbackChainTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ai.java.JavaSuggestionFilterTest"
+    },
+    {
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ai.java.CompletionContextTest"
+    },
+    {
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.intelligence.SharedSemanticWorkspaceTest"
+    },
+    {
+      "tests": "24",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.intelligence.JavaIntelligenceTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.repl.JavaReplTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.language.JdtSyntaxAnalyzerTest"
+    },
+    {
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.project.MavenCompilationWorkspaceTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.intelligence.CherryRunHistoryTest"
+    },
+    {
+      "tests": "15",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.intelligence.GitBufferDiffTest"
+    },
+    {
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.intelligence.TestSourceResolverTest"
+    },
+    {
+      "tests": "32",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.intelligence.CherryEventsTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.compiler.ContinuousCompilerTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.compiler.WorkspaceCompilationTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.compiler.JavacCompilerBackendTest"
+    },
+    {
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.editor.PieceTableCoalesceTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.editor.JavaLexerTest"
+    },
+    {
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.editor.PieceTableTest"
+    },
+    {
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.execution.WorkerClientTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.EditorCommandTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.EditorAccessibilityTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.EditorFormattingTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.AsciiMenuBarTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.EditorCoalesceTest"
+    },
+    {
+      "tests": "23",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.KeyboardEditingTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.EditorComponentTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.MenuStylerTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.InFramePopupFactoryTest"
+    },
+    {
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.ConsolePaneTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.AsciiChromeTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.XmlEditingTest"
+    },
+    {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.QuickFixPaletteTest"
+    },
+    {
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.EditorIntelligenceTest"
+    },
+    {
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.LineIntelligenceEditorTest"
+    },
+    {
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.EditorAICompletionTest"
+    },
+    {
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.EditorTemplateTest"
+    },
+    {
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.DiagnosticHoverTest"
+    },
+    {
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.themes.ThemeCatalogTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.themes.ThemeWheelPlanTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.themes.LineIntelligenceThemeTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.themes.ThemeContractTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.PressedShortcutDisplayTest"
+    },
+    {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.ReplKeyboardTest"
+    },
+    {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ui.StatusBarTest"
+    },
+    {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.app.WorkspaceStatusTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.app.FilesAndThemesTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.app.MenuLayoutTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.app.CommandSettingsTest"
+    },
+    {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.app.KeyboardDefaultsTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.intelligence.SourceUsagePreviewTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.intelligence.ProjectContextTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.intelligence.SignatureMarkupTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.intelligence.CompletionCoordinatorTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.intelligence.NavigationHistoryTest"
+    },
+    {
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.config.RecoveryAndSaveTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.project.ProjectSearchTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.project.MavenRunTargetsTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.project.PlainProjectCompilerTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.project.SourceEncodingTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.project.MavenProjectControllerTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.project.ProjectFilesTest"
+    },
+    {
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.project.FirstLaunchProjectsTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.CherryExecutionReceiptTest"
+    },
+    {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.MavenAutoTestControllerTest"
+    },
+    {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.MavenTestCompilationTest"
+    },
+    {
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.LineIntelligenceControllerTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.TestOutputTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.CherryExactSelectionTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.CoverageCollectionDetailsTest"
+    },
+    {
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.CherrySaveWorkflowTest"
+    },
+    {
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.CherryTestProcessLifecycleTest"
+    },
+    {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.TurboTestControllerTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "2",
+      "name": "dev.turboj.testing.MavenToolchainQualificationTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.MissingJUnitTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.testing.MavenNativeAcceptanceTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ai.CredentialStoreTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ai.AISettingsPolicyTest"
+    },
+    {
+      "tests": "20",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.ai.AICompletionControllerTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.formatting.OtherEnginesTest"
+    },
+    {
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.formatting.StandardFormattersTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.formatting.FormattingControllerTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.templates.LiveTemplateSemanticTest"
+    },
+    {
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.templates.LiveTemplateFinishTest"
+    },
+    {
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.templates.LiveTemplateSettingsTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.templates.LiveTemplatesTest"
+    },
+    {
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.templates.JavaTemplateTypesTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.refactoring.NativeWorkspaceCommitterTest"
+    },
+    {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.help.CheatSheetTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.console.OutputCommandControllerTest"
+    },
+    {
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.console.OutputCommandRunnerTest"
+    },
+    {
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.console.OutputCommandGestureTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.console.OutputLogTest"
+    },
+    {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "name": "dev.turboj.cli.TjTest"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+Driver reactivates fixture window while waiting: move enclosing enum
+PASS enum and evaluate method moved from inside body; CommandJ shortcuts; comments, caret, compile, Undo/Redo and reverse movement

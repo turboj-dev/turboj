@@ -1,5 +1,15 @@
 # Java intelligence
 
+## Editor feedback update — November 2026
+
+Automatic Java completion opens a keyboard-navigable proposal list after member access and identifier typing, independently of AI. Settings → General → **Show Java completion suggestions automatically** defaults to enabled; disabling it preserves explicit completion. Type-derived declaration names use resolved JDT types and naming conventions (`CreditBureau` → `creditBureau`), including prefix filtering and occupied-name exclusion. Unresolved types do not produce invented name suggestions.
+
+Compiler errors and warnings expose escaped, themed messages on hover; diagnostic messages take precedence over automatic Javadoc hover. Both raw-type and unchecked-conversion warnings have source underlines. Native javac enables those lint categories by default while respecting explicit project `-Xlint`, `-nowarn` and `-Werror` policies.
+
+Organize Imports selects a unique candidate automatically. Ambiguous names open a keyboard-accessible fully qualified type chooser before the existing preview/apply transaction. Cancelling leaves the document unchanged; choices are revalidated against current JDT candidates. Inline Variable permits a single initializer use in the immediately following statement when it remains the first observable evaluation; duplication, conditional use and preceding side effects remain guarded.
+
+Current delivery and verification scope: [project TODO](../TODO.md), [November editor evidence](evidence/editor-experience-2026-11-19/verification.json), [import choices](evidence/organize-imports-2026-11-19/verification.json). The October measurements and baseline descriptions below are historical, not performance claims for this update.
+
 TurboJ shares one offline Java semantic service across completion, declaration navigation, documentation and argument hints. It uses Eclipse JDT 3.44 bindings against the active buffer, other open buffers, local source roots and a resolved local classpath. Java offsets are UTF-16 offsets, matching the editor document model.
 
 ## Why the standalone binding API
@@ -54,7 +64,7 @@ separate from the loose example files and the Maven/plain-Java samples.
 
 The native acceptance harness, `dev.turboj.app.IntelligenceSmoke`, opens a real desktop window and exercises ghost text, Tab acceptance and undo, Escape, completion alternatives, both method overloads, three-file navigation, retained unsaved buffers, JDK source and documentation, delayed project-documentation hover, parameter hints, incomplete-source recovery and typing with analysis active. It also switches among Classic, Amber, Dark and Light while a suggestion is visible. This harness is separate from headless JUnit tests; it must be run on a desktop.
 
-## Current boundaries
+## October baseline boundaries (historical)
 
 - Completion uses resolved Java types and scope. A missing or recovered receiver binding suppresses proposals instead of inventing a target. Type-name indexing covers top-level source/JAR/JDK classes for uppercase prefixes of at least two characters; it is not full JDT code-assist parity.
 - Local source/JAR/JDK attachments are supported. Downloading source, importing generated binary Javadoc HTML and Go to Implementation are not implemented.

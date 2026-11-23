@@ -36,6 +36,18 @@ class ExtendedClassicIT {
         var p=raw(texts,"C.java","C {",l->new IntroduceInterface(l,"Value",List.of(new Location(root.resolve("Use.java"),texts.get("Use.java").indexOf("C selected")))));assertFalse(p.valid());assertTrue(p.diagnostics().stream().anyMatch(d->d.code().equals("changed.overload")));
     }
     @Test void signatureReorderingRejectsSideEffects()throws Exception{var p=raw(Map.of("A.java","class A { int count; int next(){return count++;} int sum(int a,int b){return a-b;} int f(){return sum(next(),next());} }"),"A.java","sum(int",l->new ChangeSignature(l,"sum","int",Visibility.PACKAGE,List.of(new Parameter(1,"int","b",""),new Parameter(0,"int","a",""))));assertFalse(p.valid());}
+    @Test void inlineCharacterIntoAdjacentComputeIfAbsentPreservesEvaluation() throws Exception {
+        String source = "import java.util.*; class A { void f(Map<Character,List<String>> groups, String word) { char ch = word.charAt(0); groups.computeIfAbsent(ch, ArrayList::new).add(word); } }";
+        var p = plan(Map.of("A.java", source), "A.java", "ch =", InlineVariable::new);
+        assertTrue(changed(p,"A.java").contains("computeIfAbsent(word.charAt(0), ArrayList::new).add(word)"));
+        assertFalse(changed(p,"A.java").contains("char ch"));
+    }
+    @Test void inlineStillRejectsEffectfulReceiverAndConditionalUse() throws Exception {
+        for (String use : List.of("receiver().accept(ch);", "if (word.isEmpty()) accept(ch);")) {
+            String source = "class A { A receiver(){return this;} void accept(char c){} void f(String word) { char ch = word.charAt(0); " + use + " } }";
+            assertFalse(raw(Map.of("A.java",source),"A.java","ch =",InlineVariable::new).valid());
+        }
+    }
     @Test void inlineRejectsDuplicatedSideEffects()throws Exception{var p=raw(Map.of("A.java","class A { int count; int next(){return count++;} int f(){int value=next();return value+value;} }"),"A.java","value=",InlineVariable::new);assertFalse(p.valid());}
     @Test void fieldMoveRejectsConstructionOrderChange()throws Exception{var p=raw(Map.of("Base.java","class Base { Base(){read();} int read(){return 0;} }","Child.java","class Child extends Base { int value=1; int read(){return value;} }"),"Child.java","value=",l->new Move(l,MoveKind.FIELD,"Base",""));assertFalse(p.valid());}
     @Test void extractMethodAndSignatureChangePreserveObservedResult()throws Exception{

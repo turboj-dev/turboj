@@ -1,0 +1,89 @@
+{
+  "jarSha256": "eed41adaeef8082490ec5c9666745f3e9b8b5c6d9056636167103558410aa682",
+  "checks": [
+    {
+      "name": "AutomaticCompletionSmoke",
+      "command": [
+        "java",
+        "--enable-native-access=ALL-UNNAMED",
+        "-cp",
+        "app/target/test-classes:app/target/turboj-app.jar",
+        "dev.turboj.app.AutomaticCompletionSmoke"
+      ],
+      "exitCode": 0,
+      "log": "0-AutomaticCompletionSmoke.txt"
+    },
+    {
+      "name": "AutomaticCompletionSmoke",
+      "command": [
+        "java",
+        "--enable-native-access=ALL-UNNAMED",
+        "-cp",
+        "app/target/test-classes:app/target/turboj-app.jar",
+        "dev.turboj.app.AutomaticCompletionSmoke"
+      ],
+      "exitCode": 0,
+      "log": "1-AutomaticCompletionSmoke.txt"
+    },
+    {
+      "name": "AutomaticCompletionSmoke",
+      "command": [
+        "java",
+        "--enable-native-access=ALL-UNNAMED",
+        "-cp",
+        "app/target/test-classes:app/target/turboj-app.jar",
+        "dev.turboj.app.AutomaticCompletionSmoke"
+      ],
+      "exitCode": 0,
+      "log": "2-AutomaticCompletionSmoke.txt"
+    },
+    {
+      "name": "OrganizeImportsSmoke",
+      "command": [
+        "java",
+        "--enable-native-access=ALL-UNNAMED",
+        "-cp",
+        "app/target/test-classes:app/target/turboj-app.jar",
+        "dev.turboj.app.OrganizeImportsSmoke"
+      ],
+      "exitCode": 0,
+      "log": "3-OrganizeImportsSmoke.txt"
+    },
+    {
+      "name": "CodeBlockMovementSmoke",
+      "command": [
+        "java",
+        "--enable-native-access=ALL-UNNAMED",
+        "-cp",
+        "app/target/test-classes:app/target/turboj-app.jar",
+        "dev.turboj.app.CodeBlockMovementSmoke"
+      ],
+      "exitCode": 0,
+      "log": "4-CodeBlockMovementSmoke.txt"
+    },
+    {
+      "name": "LiveTemplatePrecedenceSmoke",
+      "command": [
+        "java",
+        "--enable-native-access=ALL-UNNAMED",
+        "-cp",
+        "app/target/test-classes:app/target/turboj-app.jar",
+        "dev.turboj.app.LiveTemplatePrecedenceSmoke"
+      ],
+      "exitCode": 0,
+      "log": "5-LiveTemplatePrecedenceSmoke.txt"
+    },
+    {
+      "name": "QuickFixPopupSmoke",
+      "command": [
+        "java",
+        "--enable-native-access=ALL-UNNAMED",
+        "-cp",
+        "app/target/test-classes:app/target/turboj-app.jar",
+        "dev.turboj.app.QuickFixPopupSmoke"
+      ],
+      "exitCode": 0,
+      "log": "6-QuickFixPopupSmoke.txt"
+    }
+  ]
+}

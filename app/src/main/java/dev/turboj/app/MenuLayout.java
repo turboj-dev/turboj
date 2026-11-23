@@ -76,6 +76,8 @@ final class MenuLayout {
                                 c("java.generateGetterSetter"), SEPARATOR, c("java.generateToString"), c("java.generateEquals"),
                                 c("java.generateHashCode"), SEPARATOR, c("java.implementMethods"), c("java.overrideMethods"),
                                 c("java.generateJavadoc"))),
+                        new Submenu("Move Code", items(c("editor.moveCodeBlockUp"), c("editor.moveCodeBlockDown"),
+                                SEPARATOR, c("editor.moveStatementUp"), c("editor.moveStatementDown"))),
                         new Submenu("Surround With", items(c("java.surroundIf"), c("java.surroundTryFinally"))),
                         SEPARATOR,
                         c("format.document"), c("format.selection"), c("organizeImports"), check("format.onSave"),

@@ -72,6 +72,7 @@ public final class EditorComponent extends JComponent
     private Consumer<LineInspection> onInspectLine = ignored -> {};
     private Runnable onChange = () -> {}, onCaretChange = () -> {};
     private Color foreground, keyword, string, comment, selection, cursor, error;
+    private Color warning = new Color(180, 140, 0);
     private Color ghost,
             aiGhost,
             selectionForeground,
@@ -471,7 +472,45 @@ public final class EditorComponent extends JComponent
 
     @Override public String getToolTipText(MouseEvent event) {
         LineGutter.Hit hit = gutterHit(event.getPoint());
-        return hit == null ? null : lineGutter.describe(hit.line(), hit.lane(), hit.deletionAnchor());
+        if (hit != null) return lineGutter.describe(hit.line(), hit.lane(), hit.deletionAnchor());
+        String message = diagnosticMessageAt(event.getPoint());
+        if (message == null) return null;
+        return "<html><body style='width: " + Math.min(600, Math.max(240, getWidth() - 40))
+                + "px'>" + message.replace("&", "&amp;").replace("<", "&lt;")
+                        .replace(">", "&gt;").replace("\n", "<br>") + "</body></html>";
+    }
+
+    @Override public javax.swing.JToolTip createToolTip() {
+        javax.swing.JToolTip tip = super.createToolTip();
+        tip.setBackground(getBackground());
+        tip.setForeground(foreground);
+        tip.setFont(getFont());
+        tip.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(foreground),
+                javax.swing.BorderFactory.createEmptyBorder(4, 6, 4, 6)));
+        return tip;
+    }
+
+    /** Diagnostic hover uses the same source columns as the underline, without parsing. */
+    public String diagnosticMessageAt(Point point) {
+        if (point == null || point.x < gutterWidth || point.x >= sourceRight()
+                || point.y < 0 || point.y >= getHeight()
+                || visualTopLine() + point.y / cellHeight >= visualLineCount()
+                || isGhostPoint(point)) return null;
+        int offset = offsetAt(new Point(point.x - cellWidth / 2, point.y));
+        int line = document.lineAt(offset), start = document.lineStart(line);
+        String text = document.lineText(line);
+        if (offset == document.lineEnd(line) && point.x >= offsetBounds(offset).x + cellWidth) return null;
+        var messages = new java.util.LinkedHashSet<String>();
+        for (CompilerDiagnostic diagnostic : diagnostics) {
+            if (diagnostic.line() != line + 1 || diagnostic.column() < 1) continue;
+            long from = start + diagnostic.column() - 1;
+            long to = diagnostic.end() > diagnostic.start()
+                    ? Math.min(start + text.length(), diagnostic.end()) : from + 1;
+            if (offset >= from && offset < Math.max(from + 1, to))
+                messages.add(diagnostic.kind() + ": " + diagnostic.message());
+        }
+        return messages.isEmpty() ? null : String.join("\n\n", messages);
     }
 
     public void setOnGoDeclaration(IntConsumer callback) {
@@ -874,6 +913,8 @@ public final class EditorComponent extends JComponent
     public void setTheme(Theme theme) {
         Theme previous = this.theme;
         this.theme = theme;
+        warning = dev.turboj.commandj.swing.AsciiPalette.readable(
+                theme.color("diagnostics", "warning"), theme.background(), 3.0);
         pressedShortcut.setTheme(theme);
         setPalette(
                 theme.background(),
@@ -2671,8 +2712,10 @@ public final class EditorComponent extends JComponent
                         paintSelectedText(row, text, columns, start, emphasisStart, emphasisEnd);
                     if (templateActive()) paintTemplate(row, text, columns, start);
                     for (CompilerDiagnostic diagnostic : diagnostics) {
+                        boolean warningDiagnostic = "WARNING".equalsIgnoreCase(diagnostic.kind())
+                                || "MANDATORY_WARNING".equalsIgnoreCase(diagnostic.kind());
                         if (diagnostic.line() == line + 1
-                                && "ERROR".equalsIgnoreCase(diagnostic.kind())) {
+                                && (warningDiagnostic || "ERROR".equalsIgnoreCase(diagnostic.kind()))) {
                             int a = visualColumn(text, (int) Math.max(0, diagnostic.column() - 1));
                             int endOffset =
                                     diagnostic.end() > diagnostic.start()
@@ -2681,7 +2724,7 @@ public final class EditorComponent extends JComponent
                                                             text.length(), diagnostic.end() - start)
                                             : Math.min(text.length(), (int) diagnostic.column());
                             int b = Math.max(a + 1, visualColumn(text, endOffset));
-                            row.setColor(error);
+                            row.setColor(warningDiagnostic ? warning : error);
                             for (int x = (a - leftColumn) * cellWidth;
                                     x < (b - leftColumn) * cellWidth;
                                     x += 4) row.drawLine(x, cellHeight - 2, x + 2, cellHeight - 1);
@@ -2910,8 +2953,10 @@ public final class EditorComponent extends JComponent
                     columnAfter(text, from, emphasisFrom, column));
         }
         for (CompilerDiagnostic diagnostic : diagnostics) {
-            if (diagnostic.line() != line + 1 || !"ERROR".equalsIgnoreCase(diagnostic.kind()))
-                continue;
+            boolean warningDiagnostic = "WARNING".equalsIgnoreCase(diagnostic.kind())
+                    || "MANDATORY_WARNING".equalsIgnoreCase(diagnostic.kind());
+            if (diagnostic.line() != line + 1
+                    || !(warningDiagnostic || "ERROR".equalsIgnoreCase(diagnostic.kind()))) continue;
             int a = Math.max(from, (int) Math.max(0, diagnostic.column() - 1));
             int b =
                     Math.min(
@@ -2921,7 +2966,7 @@ public final class EditorComponent extends JComponent
                                     : Math.min(text.length(), (int) diagnostic.column()));
             if (a >= b) continue;
             int first = columnAfter(text, from, a, column), last = columnAfter(text, a, b, first);
-            row.setColor(error);
+            row.setColor(warningDiagnostic ? warning : error);
             for (int x = (first - leftColumn) * cellWidth;
                     x < (last - leftColumn) * cellWidth;
                     x += 4) row.drawLine(x, cellHeight - 2, x + 2, cellHeight - 1);

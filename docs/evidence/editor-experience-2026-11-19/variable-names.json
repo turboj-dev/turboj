@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-19",
+  "implementation": "Resolved JDT declaration bindings plus NamingConventions; no AI or hardcoded CreditBureau special case. Existing completion preference and popup reused.",
+  "semanticChecks": [
+    {
+      "command": "./mvnw -q -o -pl refactorj/refactorj-runtime -Dtest=KeyboardJavaIT test",
+      "exitCode": 0,
+      "cases": "39 tests including new name completion cases: locals, fields, parameters, prefix, scope collisions, unknown types and non-declaration contexts."
+    },
+    {
+      "command": "./mvnw -q -o -pl refactorj/refactorj-runtime -Dtest=KeyboardJavaIT#variableNamesFollowResolvedTypeAndDeclarationContext test",
+      "exitCode": 0,
+      "cases": "Rerun after adding incomplete declaration with no semicolon."
+    }
+  ],
+  "native": {
+    "command": "java --enable-native-access=ALL-UNNAMED -cp app/target/test-classes:app/target/turboj-app.jar dev.turboj.app.AutomaticCompletionSmoke",
+    "exitCode": 0,
+    "method": "Isolated native TurboFrame and injected full Swing key sequences, actual JDT.",
+    "output": [
+      "PASS typed dot and filtered strip",
+      "PASS type-derived variable name after space, prefix, Tab, Undo",
+      "PASS automatic lambda String members; rapid prefix filtering; Enter/Tab; Undo; Escape; preference defaults/persistence; manual completion while disabled"
+    ]
+  },
+  "limits": [
+    "No full reactor rerun or physical keyboard/IME walkthrough.",
+    "No claim of predictive variable naming or unresolved-type inference.",
+    "Existing unrelated user changes preserved."
+  ]
+}

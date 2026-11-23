@@ -1,0 +1,469 @@
+{
+  "baseline": "30de374e97e574b6803021a6ef99255c377ef486",
+  "missingHistoricalArtifacts": [
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-143811-1eeec0/reports/adapters/demo/native-ide/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-143811-1eeec0/reports/adapters/demo/native-ide/unit/build/jacoco.exec",
+      "bytesInGit": 59352,
+      "sha256InGit": "6e2a12f949a714acb2f5fd90c2ebc0059761ee52bcad1e7ec839b6b698711797",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-143811-1eeec0/reports/adapters/demo/native-ide/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "c9176b3f9a2e0b0a14704590064370cc48697e29f4e3d51aee1719ac87f1b74d",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-143811-1eeec0/reports/adapters/demo/native-ide/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 950,
+      "sha256InGit": "912db02916bd9d8cc5617e243fae136fa968b32f494235bf1e070ae41278ad16",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-152146-339998/reports/adapters/demo/native-ide/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-152146-339998/reports/adapters/demo/native-ide/unit/build/jacoco.exec",
+      "bytesInGit": 59208,
+      "sha256InGit": "93b99feb28182e83ac679ad5156729540df9b0e6e1f17362bfd245bab16fa8ca",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-152146-339998/reports/adapters/demo/native-ide/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "182004d9053a951f9d49b969ac7a0af3dec96707950ddf650d8ffd86720b44d5",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-152146-339998/reports/adapters/demo/native-ide/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 950,
+      "sha256InGit": "912db02916bd9d8cc5617e243fae136fa968b32f494235bf1e070ae41278ad16",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-153408-a8eaa0/reports/adapters/demo/native-ide/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-153408-a8eaa0/reports/adapters/demo/native-ide/unit/build/jacoco.exec",
+      "bytesInGit": 59209,
+      "sha256InGit": "0cbceda4a14201659c6320e140ca75a0bc7f586b62d7e6291f12a17084f2705d",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-153408-a8eaa0/reports/adapters/demo/native-ide/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "bee91557cedf148bf96497a117da1e30880ff0af261a53c1e5ab5f5c14334f9a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-153408-a8eaa0/reports/adapters/demo/native-ide/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 950,
+      "sha256InGit": "912db02916bd9d8cc5617e243fae136fa968b32f494235bf1e070ae41278ad16",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-153627-0ecd18/reports/adapters/demo/native-ide/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-153627-0ecd18/reports/adapters/demo/native-ide/unit/build/jacoco.exec",
+      "bytesInGit": 59419,
+      "sha256InGit": "8365b25d3e300833422240822fdd266ffa7914537b70ee926a98f3392ed8849d",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-153627-0ecd18/reports/adapters/demo/native-ide/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "9635cc67b2a845f33300bfafd473cd7dd86166f2d0ec8411ad598c51454a5511",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/progress-project/20261118-153627-0ecd18/reports/adapters/demo/native-ide/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 950,
+      "sha256InGit": "912db02916bd9d8cc5617e243fae136fa968b32f494235bf1e070ae41278ad16",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-143215-b2b5b0/reports/adapters/first/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-143215-b2b5b0/reports/adapters/first/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29336,
+      "sha256InGit": "49791e47343ed9b3a84fb96c76ae8dd5044501e6da6052967f67513df35ff968",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-143215-b2b5b0/reports/adapters/first/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "3118e183791a4006dbc9da80be7154f7beab997bdfa702f8616168ccd1cc153a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-143215-b2b5b0/reports/adapters/first/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-143215-b2b5b0/reports/adapters/second/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-143215-b2b5b0/reports/adapters/second/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29336,
+      "sha256InGit": "9df5d4513db22dadffdd422662253795e34e5b3eecc86c25ba87d87947686a3c",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-143215-b2b5b0/reports/adapters/second/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "5bb207a3c01b9adeca02188ee03ad45d5bd61cea2fca78c8c3df40ee908c0e82",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-143215-b2b5b0/reports/adapters/second/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150444-25eb98/reports/adapters/first/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150444-25eb98/reports/adapters/first/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29336,
+      "sha256InGit": "405cd3df3737df89ba02c7a3cabc75026260644accb772c003027aeb1c9d2bec",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150444-25eb98/reports/adapters/first/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "747708627404200d4ba03b90cd4fea99f06fddcd5f6360c02703286349ae9c52",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150444-25eb98/reports/adapters/first/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150444-25eb98/reports/adapters/second/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150444-25eb98/reports/adapters/second/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29336,
+      "sha256InGit": "a88e8d0dcb936285edb46c88b1b9bd457dca06deded5e1677c6a5c4330ea33fd",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150444-25eb98/reports/adapters/second/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "554fa18598d94a7c8383f13b72df74ebc6175b5184ffd937e35512764f7d08f6",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150444-25eb98/reports/adapters/second/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150637-a72bc0/reports/adapters/first/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150637-a72bc0/reports/adapters/first/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29546,
+      "sha256InGit": "8328de426ce9a829b2c2d955ce658dd06a9ed5f4553ac20113a7b69931dad327",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150637-a72bc0/reports/adapters/first/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "2c2080fd245d4dcc0f74f022233e388ef0954764467ab18240279d062f5d9488",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-150637-a72bc0/reports/adapters/first/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151314-d6fa70/reports/adapters/first/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "0f61a192865e15832da093f7c4354fb11902d57c2379838c1e476d82350d5b12",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151314-d6fa70/reports/adapters/first/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29847,
+      "sha256InGit": "c33c60c5700c183d5a4ecb229a8efb5c1d1a782d53e974ac8922ba8c86378cda",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151314-d6fa70/reports/adapters/first/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "5094434c54fdf6331d0490a8e621e47a5bb7dd1793def6a3f72e41f1d373a392",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151314-d6fa70/reports/adapters/first/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151314-d6fa70/reports/adapters/second/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151314-d6fa70/reports/adapters/second/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29336,
+      "sha256InGit": "ea6be75ccdfd96c46302a9169ffbf71e896695d595b688a6869e34969d2464f9",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151314-d6fa70/reports/adapters/second/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "f885199d4f1485282099a4c8ebe8024e5c38c1585b8bda27dca8ab2504fb6ba6",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151314-d6fa70/reports/adapters/second/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151346-0099f0/reports/adapters/first/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "0f61a192865e15832da093f7c4354fb11902d57c2379838c1e476d82350d5b12",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151346-0099f0/reports/adapters/first/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29908,
+      "sha256InGit": "1c10821ca0712815dd4dceeaa05972b13a5a5f215b51ad2b0b33c9c72f4295bd",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151346-0099f0/reports/adapters/first/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "da55b3860c3d650a0e7bd6b7799d2bfebe2cc876edb48e57f0e0cb1b3fe89e10",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-151346-0099f0/reports/adapters/first/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-152024-eaa218/reports/adapters/first/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-152024-eaa218/reports/adapters/first/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29336,
+      "sha256InGit": "ccddae63ac30440949c1a44197ab1e6f85e613375fc44e184b3073705fcb09a7",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-152024-eaa218/reports/adapters/first/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "02539dcb7dac1f887dca79fc9990fafda67519861766973b9ec80d6d1a03c1b8",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-152024-eaa218/reports/adapters/first/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-152024-eaa218/reports/adapters/second/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-152024-eaa218/reports/adapters/second/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29336,
+      "sha256InGit": "f1a7dc46f02a84c26a73c983fac783e0ae49db46fcc64736a795b9a71921bf96",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-152024-eaa218/reports/adapters/second/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "575674877ace60824d1bedd75fc7fceb7f8b609dd736cd8d1a4c5bd6ea595346",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-152024-eaa218/reports/adapters/second/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-153406-158610/reports/adapters/first/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-153406-158610/reports/adapters/first/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29336,
+      "sha256InGit": "b74881abc3438704b2130b99d2f2e0ce83b4335a8a8c68f814737e0c0c9d6214",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-153406-158610/reports/adapters/first/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "7d1dde9db3d0167d0126982061176a3b284860d0fe25dd39a507d0f092458b8c",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-153406-158610/reports/adapters/first/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-153406-158610/reports/adapters/second/same-name/unit/build/classes/demo/Price.class",
+      "bytesInGit": 845,
+      "sha256InGit": "28fa24931473d88595285d6fe40149443206f5b31a1c5e105a0320e4dd52c157",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-153406-158610/reports/adapters/second/same-name/unit/build/jacoco.exec",
+      "bytesInGit": 29336,
+      "sha256InGit": "b4a5278ef343f69179b7bf2e285138d568e8bef7a3a69b91445afdfc7e52f3b3",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-153406-158610/reports/adapters/second/same-name/unit/build/site/jacoco/jacoco.xml",
+      "bytesInGit": 2672,
+      "sha256InGit": "0dd7259401f793576f1b8da5baa4185130f487f34dbf0ea4113c80441ea27fd1",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    },
+    {
+      "path": "docs/evidence/cherry-native/feedback-2026-11-18/artifacts/workspace/20261118-153406-158610/reports/adapters/second/same-name/unit/build/test-classes/demo/PriceTest.class",
+      "bytesInGit": 654,
+      "sha256InGit": "9ad1f73f9fec0c99b7916d056a0caf60ee28ab93368cf1b44dd23be929a24c8a",
+      "disposition": "Preserve local absence; exclude deletion from commit. Original bytes remain available in Git history; no reconstructed runtime evidence."
+    }
+  ],
+  "preexistingFiles": [
+    {
+      "path": "examples/Calculator.java",
+      "currentSha256": "e2bfeb0695915a6f5eb1ff737d1eebcfbe38026ff8a133c3c44012c3ebd4d2b9",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "examples/Hello.java",
+      "currentSha256": "d07f51e81b15b3aebe5417d0f49f9c1aba12ac03498ccd149a43c49beb11f74e",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "examples/SampleTest.java",
+      "currentSha256": "e765d3969735f63d355feab300ecbae9f6d2023ea5315634b596e2fd7a01382e",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "examples/maven/src/main/java/dev/turboj/examples/calculator/Calculator.java",
+      "currentSha256": "4a0720fdf06e00801e2a4a9e8dd4019cfe1a1ac668c75ae6664e926cc133be92",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "examples/maven/src/test/java/dev/turboj/examples/calculator/CalculatorTest.java",
+      "currentSha256": "1772838cf1cb6c16e7612a00c075e6785d8769dd0f6b4596a1bf5a33d5a42347",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "app/src/test/java/dev/turboj/app/InlineTemplateAcceptance.java",
+      "currentSha256": "b6208d436504b077378f6dd186cc05e9fed1bd27f8b132d70d70a19413b5f87b",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "benchmarks/results/gui-smoke-2026-10-26T06-51-04.305444Z.md",
+      "currentSha256": "137663d23a178362052b33d0f36b97b0ba5dd9fa997b780a1ef4d4636e3f4f06",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "benchmarks/results/gui-smoke-2026-10-26T06-55-25.994533Z.md",
+      "currentSha256": "55df8fba087886ab1336edeef1819f32d403eedddf1e2564506304854da34262",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "benchmarks/results/gui-smoke-2026-10-26T06-57-22.827136Z.md",
+      "currentSha256": "a8c610680a572cb0b11f026cd8bcc592631e1817245057cae55927008cc848d7",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "benchmarks/results/gui-smoke-2026-10-26T08-45-50.301404Z.md",
+      "currentSha256": "d94ff679c3f77d2f58ef104fa5027df4208fb1d8dfe898968637ce9604e187f8",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "benchmarks/results/gui-smoke-2026-10-26T16-28-57.197592Z.md",
+      "currentSha256": "f8126b29c516e098106e19dac3398265f36b78825e5e0eb796e1d1699168f25a",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "docs/evidence/cherry-native/real-executions.json",
+      "currentSha256": "4006804a97d1139db0cebc9389fde43698c326278e2b70dfd21e4882869e683b",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    },
+    {
+      "path": "examples/HelloWorld.java",
+      "currentSha256": "e765d3969735f63d355feab300ecbae9f6d2023ea5315634b596e2fd7a01382e",
+      "matchesEarlierInventory": true,
+      "disposition": "Preexisting user or historical work; exclude from this changeset and preserve."
+    }
+  ]
+}

@@ -75,8 +75,10 @@ final class JdtKeyboardEditing {
     EditResult edit(int caret, int anchor, Edit operation) {
         try {
             return switch (operation) {
-                case MOVE_STATEMENT_UP, MOVE_BLOCK_UP -> move(caret, anchor, -1);
-                case MOVE_STATEMENT_DOWN, MOVE_BLOCK_DOWN -> move(caret, anchor, 1);
+                case MOVE_STATEMENT_UP -> move(caret, anchor, -1, false);
+                case MOVE_BLOCK_UP -> move(caret, anchor, -1, true);
+                case MOVE_STATEMENT_DOWN -> move(caret, anchor, 1, false);
+                case MOVE_BLOCK_DOWN -> move(caret, anchor, 1, true);
                 case MOVE_ELEMENT_LEFT -> moveElement(caret, anchor, -1);
                 case MOVE_ELEMENT_RIGHT -> moveElement(caret, anchor, 1);
                 case SURROUND_IF, SURROUND_TRY_FINALLY -> surround(caret, anchor, operation);
@@ -94,9 +96,16 @@ final class JdtKeyboardEditing {
             return (List<ASTNode>) n.getParent().getStructuralProperty(list);
         return List.of();
     }
-    private EditResult move(int caret, int anchor, int direction) {
+    private EditResult move(int caret, int anchor, int direction, boolean enclosingDeclaration) {
         int start = Math.min(caret, anchor), finish = Math.max(caret, anchor);
         ASTNode n = at(start, start);
+        // Block movement reorganizes class members from anywhere inside their body.
+        // Explicit selections retain the existing complete-statement/member range semantics.
+        if (enclosingDeclaration && start == finish) {
+            while (n != null && (!(n instanceof BodyDeclaration) || n instanceof EnumConstantDeclaration))
+                n = n.getParent();
+            require(n != null, "Place the caret inside a class member, or select complete statements to move.");
+        }
         if (n instanceof Block block && start != finish) {
             n = null;
             for (Object object : block.statements()) {

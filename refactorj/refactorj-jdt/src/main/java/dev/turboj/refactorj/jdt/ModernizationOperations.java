@@ -60,7 +60,7 @@ public final class ModernizationOperations {
                 yield fix(SwitchExpressionsFixCore.createConvertToSwitchExpressionFix(statement), monitor);
             }
             case TYPE_TO_VAR, VAR_TO_TYPE -> variableType(unit, ast, selected, request.operation());
-            case ORGANIZE_IMPORTS -> organize(unit, ast, monitor);
+            case ORGANIZE_IMPORTS -> organize(unit, ast, (Requests.OrganizeImports) request, monitor);
             case ADD_IMPORT -> addImport(unit, ast, (Requests.AddImport) request, monitor);
             case REMOVE_IMPORT -> removeImport(unit, ast, selected, monitor);
             case IMPLEMENT_METHODS -> implement(workspace, ast, selected, (Requests.ImplementMethods) request, monitor);
@@ -200,13 +200,38 @@ public final class ModernizationOperations {
         return true;
     }
 
-    private static Change organize(ICompilationUnit unit, CompilationUnit ast, IProgressMonitor monitor) throws CoreException {
-        boolean[] ambiguous = {false};
+    /** Structured choice diagnostics: message is the qualified candidate, location the missing name. */
+    static final class ImportChoices extends RuntimeException {
+        final List<dev.turboj.refactorj.api.Model.Diagnostic> diagnostics;
+        ImportChoices(List<dev.turboj.refactorj.api.Model.Diagnostic> diagnostics) {
+            super("Choose imports for ambiguous type names"); this.diagnostics = List.copyOf(diagnostics);
+        }
+    }
+
+    private static Change organize(ICompilationUnit unit, CompilationUnit ast, Requests.OrganizeImports request,
+                                   IProgressMonitor monitor) throws CoreException {
+        var unresolved = new ArrayList<dev.turboj.refactorj.api.Model.Diagnostic>();
         OrganizeImportsOperation operation = new OrganizeImportsOperation(unit, ast, true, false, true,
-                (choices, ranges) -> { ambiguous[0] = true; return new org.eclipse.jdt.core.search.TypeNameMatch[0]; });
+                (choices, ranges) -> {
+                    var selected = new ArrayList<org.eclipse.jdt.core.search.TypeNameMatch>();
+                    for (int i = 0; i < choices.length; i++) {
+                        var candidates = new TreeMap<String, org.eclipse.jdt.core.search.TypeNameMatch>();
+                        for (var candidate : choices[i]) candidates.putIfAbsent(candidate.getFullyQualifiedName(), candidate);
+                        if (candidates.size() == 1) { selected.add(candidates.firstEntry().getValue()); continue; }
+                        String name = choices[i][0].getSimpleTypeName();
+                        String requested = request.choices().get(name);
+                        var chosen = requested == null ? null : candidates.get(requested);
+                        if (chosen != null) { selected.add(chosen); continue; }
+                        for (String qualified : candidates.keySet()) unresolved.add(new dev.turboj.refactorj.api.Model.Diagnostic(
+                                dev.turboj.refactorj.api.Model.Severity.INFO, "import.choice", qualified,
+                                new dev.turboj.refactorj.api.Model.Location(request.location().file(), ranges[i].getOffset(),
+                                        ranges[i].getOffset() + ranges[i].getLength())));
+                    }
+                    return selected.toArray(org.eclipse.jdt.core.search.TypeNameMatch[]::new);
+                });
         var edits = operation.createTextEdit(monitor);
-        require(!ambiguous[0], "Several types match a missing import. Add an explicit import before organizing.");
         require(operation.getParseError() == null, "Imports cannot be organized while this file has syntax errors.");
+        if (!unresolved.isEmpty()) throw new ImportChoices(unresolved);
         return textChange(unit, "Organize imports", edits);
     }
 

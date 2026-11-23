@@ -1,0 +1,9 @@
+Exception in thread "main" java.lang.AssertionError: source=import java.util.*; import java.util.stream.*; class Main { void f() { List<String> technologies = Arrays.asList(" Java ", null); List<String> result = technologies.stream().filter(Objects::nonNull).map(string -> string.).collect(Collectors.toList()); }} caret=220 focus=false result=null metrics=Semantic completion — no samples
+Documentation lookup — no samples
+Times include context/source discovery; hover delay excluded.
+	at dev.turboj.app.AutomaticCompletionSmoke.main(AutomaticCompletionSmoke.java:34)
+Caused by: java.lang.AssertionError: automatic member list source=import java.util.*; import java.util.stream.*; class Main { void f() { List<String> technologies = Arrays.asList(" Java ", null); List<String> result = technologies.stream().filter(Objects::nonNull).map(string -> string.).collect(Collectors.toList()); }} caret=220 focus=false result=null docs=false metrics=Semantic completion — no samples
+Documentation lookup — no samples
+Times include context/source discovery; hover delay excluded.
+	at dev.turboj.app.AutomaticCompletionSmoke.await(AutomaticCompletionSmoke.java:105)
+	at dev.turboj.app.AutomaticCompletionSmoke.main(AutomaticCompletionSmoke.java:33)

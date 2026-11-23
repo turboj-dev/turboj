@@ -98,6 +98,7 @@ public final class LtkRefactorJ implements RefactorJ, JavaIntelligenceProvider {
             Validation validation=validate(provisional,cancel);diagnostics.addAll(validation.diagnostics());
             Plan finalPlan=new Plan(provisional.id(),request.operation(),before,symbols,converted.edits,converted.files,diagnostics,validation.valid()?ValidationStatus.VALID:ValidationStatus.CONFLICTED,provisional.description());checked.put(finalPlan.id(),new Checked(finalPlan,validation));return finalPlan;
         }catch(CancellationException|OperationCanceledException ex){return result(request,before,symbols,List.of(),List.of(),List.of(new Diagnostic(Severity.INFO,"cancelled","Refactoring cancelled",request.location())),ValidationStatus.CANCELLED);
+        }catch(ModernizationOperations.ImportChoices choices){return result(request,before,symbols,List.of(),List.of(),choices.diagnostics,ValidationStatus.CONFLICTED);
         }catch(CoreException|RuntimeException ex){diagnostics.add(new Diagnostic(Severity.ERROR,"refactoring.rejected",Objects.toString(ex.getMessage(),ex.getClass().getSimpleName()),request.location()));return result(request,before,symbols,List.of(),List.of(),diagnostics,ValidationStatus.CONFLICTED);
         }finally{if(change!=null)change.dispose();}
     }

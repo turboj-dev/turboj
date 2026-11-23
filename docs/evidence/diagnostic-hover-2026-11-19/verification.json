@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-19",
+  "scope": "Diagnostic hover fix; not a full reactor or release requalification",
+  "command": "./mvnw -o -pl app -Dtest=DiagnosticHoverTest,LineIntelligenceEditorTest,EditorIntelligenceTest,CompletionCoordinatorTest package",
+  "exitCode": 0,
+  "suites": [
+    {
+      "name": "dev.turboj.ui.DiagnosticHoverTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "TEST-dev.turboj.ui.DiagnosticHoverTest.xml",
+      "sha256": "a10ca77d32dcfe906d43bac8e8502af850e2bbc654cff986011eebdfbb24fa5b"
+    },
+    {
+      "name": "dev.turboj.ui.LineIntelligenceEditorTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "TEST-dev.turboj.ui.LineIntelligenceEditorTest.xml",
+      "sha256": "91d6cb800ff2067c553d68769025e387053ae114cffb239ccdac212856236d6b"
+    },
+    {
+      "name": "dev.turboj.ui.EditorIntelligenceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "TEST-dev.turboj.ui.EditorIntelligenceTest.xml",
+      "sha256": "da65e3303edbdf1d82634599c6c7995fd3d01bae8933a30e4322a29d5a9a9fe9"
+    },
+    {
+      "name": "dev.turboj.intelligence.CompletionCoordinatorTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "TEST-dev.turboj.intelligence.CompletionCoordinatorTest.xml",
+      "sha256": "b017308864df5b449ae7b795d1021696c1d13d7910e4e9efa9beb6412e95052e"
+    }
+  ],
+  "tests": 33,
+  "jarSha256": "e0f131f6f3fb7f8a1cec7bc5d447355e44bb062ad57af6efcc9d297a49a44a6e",
+  "native": {
+    "command": "java --enable-native-access=ALL-UNNAMED -cp app/target/test-classes:app/target/turboj-app.jar dev.turboj.app.DiagnosticHoverSmoke",
+    "exitCode": 0,
+    "observedOutput": "PASS real Swing diagnostic tooltip visible; generic text escaped; Monokai foreground/background preserved; no system pointer movement",
+    "method": "Synthetic mouse events through the real Swing ToolTipManager in an isolated visible window; no physical mouse walkthrough"
+  },
+  "initialControl": "Sandboxed native AWT fork aborted with exit134 before tests. Same focused20 tests passed outside sandbox, then final expanded33-test package passed.",
+  "quickFixInvestigation": "Source audit: JdtQuickActions registers Change variable type to match its initializer for TypeMismatch; QuickFixController separately filters fixes and assists. No actual proposal title from the user session was captured; no claim that their sole proposal is identified. No new Stream collection quick fix implemented.",
+  "localPackage": {
+    "path": "target/diagnostic-hover-2026-11-19/TurboJ.app",
+    "sameTestedJar": true,
+    "receiptSha256": "235572f13080e3a99c2468e68202f78e843de4018323ebc18cc65cbd35e67b7d",
+    "verification": "package script strict ad-hoc signature and schema2 receipt PASS; package not opened as a separate native workflow"
+  }
+}

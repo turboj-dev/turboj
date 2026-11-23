@@ -402,6 +402,9 @@ public final class TurboFrame extends JFrame {
                         this::navigateDeclaration,
                         this::flash);
         intelligence.setTheme(theme);
+        intelligence.setAutomaticCompletion(settings.automaticJavaCompletion);
+        intelligence.setAutomaticCompletionBlocked(() -> liveTemplates.suggestionsVisible()
+                || OverlayHost.active(this) || quickFix != null && quickFix.visible());
         intelligence.setLibraryAccepted(this::junitCompletionAccepted);
         keyboardJava = new KeyboardJavaController(this, editor, intelligence, this::intelligenceSnapshot,
                 this::navigateDeclaration, this::flash);
@@ -3079,6 +3082,9 @@ public final class TurboFrame extends JFrame {
     private void showGeneralSettings() {
         JSpinner tabs = new JSpinner(new SpinnerNumberModel(settings.tabWidth, 1, 16, 1));
         JCheckBox pairs = new JCheckBox("Automatically close brackets and quotes", settings.autoClose);
+        JCheckBox javaCompletion = new JCheckBox("Show Java completion suggestions automatically", settings.automaticJavaCompletion);
+        javaCompletion.setName("settings-java-completion");
+        javaCompletion.setToolTipText("Java methods and variables while typing; independent of AI completion. Manual completion remains available.");
         var styles = java.util.Arrays.stream(dev.turboj.formatting.StandardFormatters.values())
                 .filter(dev.turboj.formatting.StandardFormatters::offered).toArray(dev.turboj.formatting.StandardFormatters[]::new);
         var formatter = new JComboBox<>(styles);
@@ -3118,7 +3124,7 @@ public final class TurboFrame extends JFrame {
         form.setLayout(new BoxLayout(form, BoxLayout.Y_AXIS));
         JLabel label = new JLabel("Tab width:"); label.setLabelFor(tabs);
         JLabel formatterLabel = new JLabel("Java formatter:"); formatterLabel.setLabelFor(formatter);
-        for (JComponent row : new JComponent[]{label, tabs, pairs, Box.createVerticalStrut(8) instanceof JComponent strut ? strut : new JPanel(),
+        for (JComponent row : new JComponent[]{label, tabs, pairs, javaCompletion, Box.createVerticalStrut(8) instanceof JComponent strut ? strut : new JPanel(),
                 formatterLabel, formatter, description, new JScrollPane(preview)}) {
             row.setAlignmentX(Component.LEFT_ALIGNMENT);
             form.add(row);
@@ -3130,6 +3136,8 @@ public final class TurboFrame extends JFrame {
             // The formatter sets the indent; a width the user typed here wins.
             if ((int) tabs.getValue() != originalTabs) settings.tabWidth = (int) tabs.getValue();
             settings.autoClose = pairs.isSelected();
+            settings.automaticJavaCompletion = javaCompletion.isSelected();
+            intelligence.setAutomaticCompletion(settings.automaticJavaCompletion);
             editor.setTabWidth(settings.tabWidth); editor.setAutoClose(settings.autoClose);
             String snapshot = settings.snapshotJson();
             background.execute(() -> { try { Settings.saveSnapshot(snapshot); } catch (Exception failure) { errorLater(failure); } });

@@ -107,6 +107,8 @@ Selection expands through AST ranges and contracts through a recorded selection
 history. Explicit statement, method, block, enclosing-type and bracket selections
 use syntax boundaries; source edits invalidate obsolete selection history.
 
+With a collapsed caret, **Move Code Block** selects the enclosing class member, including a whole method from inside its body or the whole enum from an enum constant. **Move Statement** retains nearest-statement behavior. Explicit selections retain whole-statement/member range semantics. Both actions are discoverable under Code → Move Code; existing CommandJ bindings and overrides remain unchanged. Attached comments and caret offsets follow the moved source.
+
 Statement/block movement operates on complete adjacent syntax within one existing
 scope. Attached comments move with the code when their ownership is unambiguous.
 Variable dependencies, control transfers, initialization ordering and unresolved

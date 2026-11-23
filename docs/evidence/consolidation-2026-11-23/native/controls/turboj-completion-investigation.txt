@@ -1,0 +1,4 @@
+PASS typed dot and filtered strip
+Exception in thread "main" java.lang.AssertionError: automatic local variable list
+	at dev.turboj.app.AutomaticCompletionSmoke.await(AutomaticCompletionSmoke.java:96)
+	at dev.turboj.app.AutomaticCompletionSmoke.main(AutomaticCompletionSmoke.java:61)

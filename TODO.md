@@ -1,6 +1,6 @@
 # TurboJ — stato del progetto e piano unico di sviluppo
 
-**Aggiornamento: 18 novembre 2026. Consegna sorgenti `c7d08485`, correzioni CI `ede0821`/`98002ef`, renderer `ee98ac8`, aspettativa test Intel `48815c8`; companion locale `9cbd9e1f` con patch verificata. Reactor corrente PASS: 976 test / 141 suite, zero skip/failure/error. Tredici controlli nativi, pacchetto/DMG, misure comparabili e sito/export verificati. Rapporto e matrice finali disponibili; CI hosted macOS Intel/Linux/sito PASS su `48815c8` ([run](https://github.com/turboj-dev/turboj/actions/runs/44378326946)). Nessun deploy.**
+**Aggiornamento e consolidamento: 23 novembre 2026. Correzioni esperienza Java del 19 novembre riesaminate e qualificate insieme: `./mvnw install` PASS, 996 test / 142 suite (due verifiche JDK 17 inizialmente saltate, poi eseguite con successo). Sei controlli nativi pertinenti PASS sullo stesso JAR; completion ripetuta tre volte. Nuovo pacchetto locale `target/editor-consolidation-2026-11-23/TurboJ.app`, firma ad-hoc e receipt verificate. [Prove del consolidamento](docs/evidence/consolidation-2026-11-23/README.md). Commit/push e CI della consegna da registrare dopo esecuzione. Nessun deploy. Le qualificazioni del 18 novembre riportate sotto restano storiche.**
 
 Questo è il **canovaccio operativo unico**: sommario, stato effettivo, decisioni, attività aggregate, dipendenze e criteri di accettazione. Sostituisce la precedente lista breve e consolida il lavoro disperso nei documenti del progetto. Le specifiche e le evidenze originali restano nei rispettivi percorsi: non vengono eliminate né trasformate retroattivamente in verifiche della versione attuale.
 
@@ -19,6 +19,29 @@ Le nuove attività vanno aggiunte qui, con ID stabile. I documenti specialistici
 9. [Indice delle fonti consolidate](#9-indice-delle-fonti-consolidate)
 
 ## 1. Sommario e punto di ripartenza
+
+### Punto operativo — 23 novembre 2026
+
+Revisione e nuova esecuzione sul working tree basato su `30de374`. Fetch di `origin/main` effettuato prima della consegna: nessuna divergenza. Il reactor completo e il follow-up JDK 17 sono passati; i 996 test distinti non vanno sommati ai due rieseguiti. I controlli nativi e il pacchetto usano il JAR SHA-256 `eed41adaeef8082490ec5c9666745f3e9b8b5c6d9056636167103558410aa682`.
+
+**Completato e riqualificato localmente:** completion Java automatica indipendente dall’AI (`string.strip()`, locali e scope), suggerimenti dei nomi dal tipo (`CreditBureau` → `creditBureau`), tooltip diagnostici e warning raw/unchecked, Inline Variable per il caso `charAt`/`computeIfAbsent`, Organize Imports con scelta dei candidati ambigui, Move Code Block sul membro contenitore con commenti/caret/Undo. Pacchetto corrente: `target/editor-consolidation-2026-11-23/TurboJ.app`; include tutti questi interventi. Prove: [editor](docs/evidence/editor-experience-2026-11-19/verification.json), [nomi](docs/evidence/editor-experience-2026-11-19/variable-names.json), [import](docs/evidence/organize-imports-2026-11-19/verification.json), [blocchi](docs/evidence/editor-experience-2026-11-19/code-block-movement.json). I conteggi delle suite successive si sovrappongono: non sommarli come una nuova qualificazione completa.
+
+**Consolidamento locale completato:** revisione diff, reactor, controlli nativi e pacchetto identificato. La nuova prova completion aveva fallimenti intermittenti; la diagnostica ha rilevato perdita del focus della finestra del test. Il driver ora riusa `NativeWindowTestSupport`, senza forzare il focus di componenti né riemettere richieste di completion; tre esecuzioni consecutive PASS. Controlli falliti conservati nelle prove. Restano da registrare commit/push e CI.
+
+**Lavoro preesistente preservato:** 13 file personali/storici esclusi dalla consegna; **64 cancellazioni locali di artefatti Cherry** classificate ed escluse dallo staging. I byte originali sono ancora in Git e ne sono registrati gli hash; non sono stati ricreati né presentati come nuove prove. [Classificazione](docs/evidence/consolidation-2026-11-23/working-tree-classification.json).
+
+| Ordine | Obiettivo prossimo | Voci / criterio |
+| --- | --- | --- |
+| 1 | Consegna del consolidamento | Revisione, classificazione, reactor, smoke e pacchetto PASS. Registrare commit/push e CI prima di dichiarare conclusa la consegna. |
+| 2 | Rendere affidabile l’esperienza quotidiana senza AI | UI-01/02/03/09, JAVA-01/05: riconciliare prima le prove già esistenti, poi coprire lacune effettive su completion, popup/temi, navigazione, generazione, editing, Explorer e Undo. |
+| 3 | Consolidare Run e testing continuo | RUN-03/04, TEST-01/02, CH-14; CH-06/13 per attribuzione e scheduling ancora parziali. Preservare distinzione tra dato sconosciuto, obsoleto e copertura nulla. |
+| 4 | Qualificare AI e prestazioni residue | Riconciliare AI-01/02/03/04/09 con prove native già raccolte; REF-03, PERF-03/05/06 per costi non cached, righe lunghe e allocazioni. Non rifare AI-13, già verificata nel perimetro dichiarato. |
+| 5 | Allineare documentazione e distribuzione | GOV-03/05, AI-08, WEB-01/08, REL-06. Aggiornare riferimenti all’artefatto realmente consegnato; deploy e notarizzazione restano attività distinte. |
+| Rinviato | Verifiche che richiedono coinvolgimento umano o servizi esterni | KEY-05/07: tastiere fisiche, IME e VoiceOver; AI-05: cloud live con credenziali e consenso per costi. |
+| Successivo | Evoluzioni di prodotto | UI-04/05/06, JAVA-04, FMT-02; debugger/PTY, nuovi importatori e separazione repository restano decisioni, non blocchi della consegna corrente. |
+
+Il registro mantiene **116 voci: 50 chiuse/verificate e 66 aperte**, composte da 4 “DA FARE”, 26 “DA VERIFICARE”, 17 “PARZIALE”, 18 “DECISIONE” e 1 “SOSPESA”. Nessun P0 aperto nel registro storico; questo non certifica automaticamente le modifiche locali successive.
+
 
 TurboJ è già un'applicazione Java/Swing con editor Java2D, compilazione ed esecuzione reali, intelligenza Java JDT, refactoring, JUnit, progetti Maven, comandi centralizzati, temi e completamento AI. La demo web ricostruisce sessioni native documentate; non esegue Java nel browser.
 
@@ -246,7 +269,7 @@ AI, documentazione e test librerie possono procedere in parallelo dove indipende
 
 Stati: **IMPLEMENTATA — finale in attesa** (codice e prove mirate presenti, non certificazione finale), **DA FARE**, **PARZIALE**, **INCOMPLETA** (requisito essenziale mancante), **DA VERIFICARE** (codice/evidenza storica presenti, accettazione attuale assente), **DECISIONE**, **SOSPESA**. Chiudere con **CHIUSA + data/commit/evidenza**. Le capacità consegnate sono in §3–4, non replicate come lavoro aperto.
 
-**Registro al 18 novembre: 114 attività aggregate, 66 aperte e 48 chiuse/verificate nel perimetro dichiarato.** Le verifiche a capacità dichiarate conservano i limiti espliciti; decisioni, limiti e qualificazioni non sono difetti dimostrati. I conteggi storici precedenti non qualificano il nuovo artefatto.
+**Registro ricontrollato il 23 novembre: 116 attività aggregate, 66 aperte e 50 chiuse/verificate nel perimetro dichiarato.** Le verifiche a capacità dichiarate conservano i limiti espliciti; decisioni, limiti e qualificazioni non sono difetti dimostrati. I conteggi storici precedenti non qualificano il nuovo artefatto.
 
 | Priorità | Attività aperte | Lettura |
 | --- | --- | --- |
@@ -342,6 +365,8 @@ Fonti: [Java](docs/java-intelligence.md), [limiti](docs/limitations.md), [Refact
 | JAVA-04 | P2 | PARZIALE | Javadoc/inheritDoc, sorgenti dipendenze e link/documentazione; distinguere quick documentation sicura da renderer HTML completo dei JAR. |
 | JAVA-05 | P1 | DA VERIFICARE | Qualificare source generation, Surround With e Complete Statement: contesti validi, duplicati/overload, membri final/static, compilazione del risultato e undo; rifiuti dei casi non supportati espliciti. |
 | JAVA-06 | P1 | CHIUSA | **16 novembre, implementata e verificata; inclusa nella consegna JAVA-06.** Find Usages con chiamante/file/riga, filtro, preview e Enter/Escape; alias e binding conservati. Default ClassTest/Class diretto solo con package/modulo coerenti; chooser esplicito con usi statici verificati dentro test JUnit risolti e navigazione inversa alle dichiarazioni usate. Overload, contratti ereditati, moduli, unsaved, Unicode/CRLF e risposte obsolete verificati. Nessuna attribuzione dinamica Cherry inferita. Otto test JDT, reactor 866 test/124 suite e acceptance nativa plain/Maven PASS. Reflection/binari/classpath irrisolti possono lasciare risultati incompleti; nessuna analisi transitiva via helper. [Contratto](docs/find-usages.md), [evidenze](docs/evidence/find-usages-2026-11-16/README.md). |
+| JAVA-07 | P1 | VERIFICATA — casi esperienza | Lista JDT automatica dopo `.` e identificatori, filtro durante digitazione, locali/parametri/scope esterni e tipo lambda String risolti senza AI. Impostazione Settings → General “Show Java completion suggestions automatically”, attiva di default, persistente; completion esplicita disponibile anche disattivandola. Test JDT e finestra nativa con eventi Swing: `strip`, `nonNullValues`, Enter/Tab, Escape, Undo, filtro rapido. Nessuna nuova classifica predittiva; ordine semantico esistente conservato. [Prove](docs/evidence/editor-experience-2026-11-19/verification.json). |
+| JAVA-08 | P1 | VERIFICATA — hover diagnostiche automatizzato | Feedback esperienza del 19 novembre: sottolineatura rossa senza motivo al passaggio del mouse. Corretto `EditorComponent`, che esponeva tooltip solo nelle corsie gutter: ora messaggi compiler sul range sorgente, multilinea/generics HTML escaped, tema/font editor, priorità sulle Javadoc automatiche anche per risposte tardive. PASS 33 test e tooltip Swing realmente visibile in Monokai con eventi iniettati; nessuna verifica fisica del mouse. [Prove](docs/evidence/diagnostic-hover-2026-11-19/verification.json). Cmd+1 resta separato: offre solo fix implementati applicabili, seconda invocazione per assists; la singola proposta osservata dall’utente non è stata identificata senza il titolo. Nessun nuovo fix Stream→List. |
 | REF-01 | P1 | PARZIALE — limiti espliciti | Transazioni locali, crash/restart, directory concorrenti e metadati same-path verificati: 40 controlli finali isolati PASS. Case-only alias su FS insensibile e delete/rename con ACL/xattr non ripristinabili rifiutati prima di scrivere. Restano non verificati ownership tra utenti e network FS; journal distruttivo completo dei metadati non supportato. Nessuna atomicità globale. [Prove](docs/evidence/recovery-2026-11-18/README.md), [metadati](docs/evidence/product-sequence-2026-11-18/native-metadata/README.md). |
 | REF-02 | P2 | DA VERIFICARE | IntelliJ/VS Code/LSP/MCP su versioni host dichiarate, undo e resource operations. ZIP/VSIX/protocol test non equivalgono a compatibilità host universale. |
 | REF-03 | P2 | PARZIALE | Ridurre allocazioni semantiche non cached; misurare worker/cancel/code. Cache-hit da soli non descrivono il costo reale RefactorJ. |
@@ -349,6 +374,42 @@ Fonti: [Java](docs/java-intelligence.md), [limiti](docs/limitations.md), [Refact
 | FMT-01 | P1 | VERIFICATA — pacchetto locale | Default JDT IntelliJ-style, preset e GJF con sei export javac nel launcher jpackage. FormatterSmoke PASS sul JAR e runtime bundled finali: layout, selezione preset, Undo/Redo, preferenze e Format on Save; controlli documento/selezione/CRLF e cancellazione nel reactor. Manifest JAR da solo non sostituisce i flag -cp. [Nativo finale](docs/evidence/product-sequence-2026-11-18/native-final/FormatterSmoke.txt). |
 | FMT-02 | P2 | DECISIONE | Configurazione formatter per progetto anziché solo globale, precedenza esplicita e nessun cambio sorgente silenzioso. |
 | FMT-03 | P3 | SOSPESA | Ripresa e rename JavaFMT→FormatJ solo dopo ECO-01; preservare CLI `javafmt`, consumatori, package/coordinate e build. Nessuna riattivazione automatica. |
+
+#### Feedback esperienza — JAVA-07, 19 novembre 2026
+
+Segnalazione utente durante l’uso dell’editor con **AI completion disabilitata**. È una richiesta di IntelliSense Java deterministico, indipendente dai suggerimenti AI; riprodotta e corretta con JDT reale ed eventi Swing in una finestra isolata. Conservare in questo canovaccio anche i successivi feedback, collegandoli a ID del registro senza creare un backlog parallelo.
+
+Esempio ricevuto (`|` indica il cursore, non un carattere Java):
+
+```java
+List<String> technologies = Arrays.asList(
+        " Java ",
+        "spring",
+        "JAVA",
+        "Go",
+        null,
+        " Kotlin ",
+        "spring",
+        "",
+        "scala");
+List<String> nonNullValues = technologies.stream().filter(Objects::nonNull);
+System.out.println(|);
+```
+
+**Atteso:** iniziando a digitare `n`, aprire automaticamente una lista filtrata che includa `nonNullValues`. Usare il contesto semantico del buffer corrente e tutti gli scope accessibili: locali dichiarate prima del cursore, parametri, blocchi esterni e campi accessibili; non proporre variabili fuori scope o nascondere le regole di shadowing. Il comportamento deve funzionare anche senza un punto precedente e senza invocazione manuale della completion.
+
+**Criteri di chiusura:** riproduzione nativa con AI spenta, filtro aggiornato durante la digitazione, navigazione frecce e accettazione/chiusura da tastiera coerenti con la completion esistente; nessuna perdita di caret/focus, duplicazione del prefisso o risposta semantica obsoleta. Verificare scope annidati, parametri/campi, vincoli statici e buffer non salvati/incompleti, preservando la precedenza dei template.
+
+**Controllo sul sorgente:** l’esempio originale assegna uno `Stream<String>` a una `List<String>`: manca una conversione terminale, per esempio `.toList()` sui JDK compatibili. Conservare il caso originale con diagnostica e aggiungere un controllo compilabile con `.toList()`; l’errore precedente non deve, da solo, impedire di proporre il nome locale risolvibile. JDT risolve i candidati: il difetto era nella presentazione automatica, che mostrava soltanto il primo ghost anziché la lista.
+
+**Ulteriori feedback risolti nello stesso intervento:**
+
+- Move Code Block separato da Move Statement: senza selezione sposta il membro Java contenitore dal corpo (metodo, enum, tipo annidato, campo); dentro una costante enum sposta l’enum e non riordina le costanti. Selezioni esplicite conservano il movimento di istruzioni/membri completi. Nuovo accesso Code → Move Code, binding esistenti invariati. Commenti, caret e scope conservati; sicurezza su inizializzazione/lifetime resta attiva.
+- Nomi variabile dal tipo: `CreditBureau ` propone `creditBureau` tramite JDT NamingConventions, anche senza `;` e per locali/campi/parametri; filtro del prefisso e nomi già occupati nello scope. Non suggerisce nomi derivati da tipi irrisolti né da commenti/espressioni. Usa la medesima preferenza Java completion, indipendente dall’AI.
+- `string.` dentro `.map(string -> string.)`: lista automatica dei membri `String`, `string.s` filtra anche `strip()`; indipendente dall’AI, configurabile.
+- `Map<String, Integer> stats = new HashMap();`: javac emette warning raw/unchecked con posizione; sottolineatura warning dal tema, tooltip con messaggio. `new HashMap<>()` elimina i warning. Le politiche compiler esplicite (`-Xlint`, `-nowarn`, `-Werror`) restano rispettate.
+- Organize Imports su `Function.identity()` e nomi ambigui: candidati univoci importati senza chooser; nomi con più candidati mostrano una scelta per nome con fully qualified name, invece del fatal generico. Richiesta API compatibile con mappa di selezioni, nessuna modifica parziale, controllo sorgente obsoleta, preview/applicazione/Undo conservati. PASS 24 ModernizationIT e workflow nativo tastiera (Date, annulla, applica, Undo, ArrayList univoco). [Prove](docs/evidence/organize-imports-2026-11-19/verification.json).
+- Inline Variable `char ch = word.charAt(0); groups.computeIfAbsent(ch, ArrayList::new).add(word);`: rimosso il rifiuto troppo restrittivo per l’unico uso in prima valutazione della prossima istruzione. Trasformazione reale JDT, compilazione e round-trip verificati; restano rifiutate duplicazione, uso condizionale e ricevente con effetti. Non una dichiarazione generale di purezza di `charAt`.
 
 ### 6.6 MavenJ, esecuzione e TurboTest
 

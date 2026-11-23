@@ -1,0 +1,10 @@
+{
+  "command": "./mvnw -B -ntp -pl app -Djava.awt.headless=true -Dturboj.test.java17=/private/tmp/turboj-jdk17/amazon-corretto-17.jdk/Contents/Home -Dtest=MavenToolchainQualificationTest test",
+  "exitCode": 0,
+  "tests": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "logSha256": "b1c38fb0bc214c9c1bb836cb21274eb4ab70b94482bac1a4829d9537c5234da9",
+  "meaning": "Executes the two tests skipped by the initial reactor because a JDK17 path was not supplied; these are not additional distinct tests."
+}

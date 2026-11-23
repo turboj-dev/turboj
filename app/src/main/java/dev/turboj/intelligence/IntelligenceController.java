@@ -61,6 +61,21 @@ public final class IntelligenceController implements AutoCloseable {
     private boolean draining;
     private volatile boolean closed;
     private boolean enabled = true;
+    private boolean automaticCompletion = true, automaticPopup;
+    private dev.turboj.editor.document.PieceTable observedDocument;
+    private long observedVersion = -1;
+    private int observedCaret = -1, observedLength;
+    private java.util.function.BooleanSupplier automaticBlocked = () -> false;
+
+    public void setAutomaticCompletion(boolean value) {
+        automaticCompletion = value;
+        if (!value) { completionTimer.stop(); epoch++; dismiss(); }
+    }
+
+    public void setAutomaticCompletionBlocked(java.util.function.BooleanSupplier blocked) {
+        automaticBlocked = java.util.Objects.requireNonNull(blocked);
+    }
+
     public void setEnabled(boolean value) { if (enabled == value) return; enabled = value; changed(); }
     private long epoch;
     private CompletableFuture<?> semanticRequest;
@@ -338,6 +353,18 @@ public final class IntelligenceController implements AutoCloseable {
     }
 
     public void changed() {
+        int caret = editor.caretOffset(), length = editor.document().length();
+        boolean sameDocument = observedDocument == editor.document();
+        boolean edited = sameDocument && observedVersion != editor.version();
+        if (sameDocument && observedVersion == editor.version() && observedCaret == caret
+                && completionTimer.isRunning()) return;
+        boolean typed = edited && length == observedLength + 1 && caret == observedCaret + 1;
+        boolean filtering = edited && alternativesVisible() && length == observedLength - 1;
+        automaticPopup = (typed || filtering) && caret > 0
+                && (editor.document().charAt(caret - 1) == '.' || editor.document().charAt(caret - 1) == ' '
+                    || Character.isJavaIdentifierPart(Character.codePointBefore(editor.document(), caret)));
+        observedDocument = editor.document(); observedVersion = editor.version();
+        observedCaret = caret; observedLength = length;
         epoch++;
         hoverTimer.stop();
         hoverOffset = -1;
@@ -345,7 +372,8 @@ public final class IntelligenceController implements AutoCloseable {
         editor.clearNavigableRange();
         lastCompletion = null;
         lastSignature = null;
-        if (!closed && enabled && !editor.isReadOnly()) completionTimer.restart();
+        if (!closed && enabled && automaticCompletion && !editor.isReadOnly()
+                && !editor.hasInputComposition() && !automaticBlocked.getAsBoolean()) completionTimer.restart();
         else completionTimer.stop();
     }
 
@@ -490,9 +518,10 @@ public final class IntelligenceController implements AutoCloseable {
     public void smartComplete() { complete(true, true); }
 
     private void complete(boolean alternatives, boolean smart) {
-        if (!enabled) return;
+        if (!enabled || !alternatives && (!automaticCompletion || automaticBlocked.getAsBoolean())) return;
         completionTimer.stop();
-        if (closed || editor.isReadOnly() || editor.selections().size() > 1 || !editor.getSelectedText().isEmpty()) return;
+        boolean showList = alternatives || automaticPopup;
+        if (closed || editor.hasInputComposition() || editor.isReadOnly() || editor.selections().size() > 1 || !editor.getSelectedText().isEmpty()) return;
         Ticket t = ticket(editor.caretOffset());
         enqueue(
                 Lane.COMPLETION,
@@ -512,7 +541,8 @@ public final class IntelligenceController implements AutoCloseable {
                                     if (!valid(t)
                                             || editor.caretOffset() != t.offset
                                             || !editor.hasFocus()
-                                            || documentationWindow.isVisible()) return;
+                                            || documentationWindow.isVisible()
+                                            || !alternatives && automaticBlocked.getAsBoolean()) return;
                                     sample(completionTimes, duration);
                                     lastCompletion = shown;
                                     lastSignature = help;
@@ -520,8 +550,8 @@ public final class IntelligenceController implements AutoCloseable {
                                     if (!shown.proposals().isEmpty()) {
                                         completions.semantic(
                                                 inline(t, shown.proposals().getFirst()),
-                                                alternatives);
-                                        if (alternatives) showChoices(shown.proposals());
+                                                showList);
+                                        if (showList) showChoices(shown.proposals());
                                     } else if (alternatives)
                                         notice.accept(smart ? "No assignment-compatible proposals in a resolved expected-type context." : "No semantic completions at this position.");
                                     showSignatures(help);
@@ -603,6 +633,14 @@ public final class IntelligenceController implements AutoCloseable {
     }
 
     private void hover(EditorComponent.SymbolHover hover) {
+        if (!hover.commandDown() && editor.diagnosticMessageAt(hover.point()) != null) {
+            hoverTimer.stop();
+            dismissTimer.stop();
+            hoverOffset = -1;
+            editor.clearNavigableRange();
+            documentationWindow.setVisible(false);
+            return;
+        }
         if (!enabled) return;
         if (hover.offset() == hoverOffset && hover.commandDown() == hoverCommand) return;
         hoverTimer.stop();
@@ -668,6 +706,7 @@ public final class IntelligenceController implements AutoCloseable {
     }
 
     private void document(int offset, boolean keyboard) {
+        if (!keyboard && editor.diagnosticMessageAt(editor.offsetBounds(offset).getLocation()) != null) return;
         completionTimer.stop();
         Ticket t = ticket(offset);
         Completion selected = keyboard && alternativesVisible() && completionTicket != null && valid(completionTicket)
@@ -685,7 +724,8 @@ public final class IntelligenceController implements AutoCloseable {
                         long duration = System.nanoTime() - start;
                         SwingUtilities.invokeLater(
                                 () -> {
-                                    if (!valid(t) || (!keyboard && hoverOffset != offset)
+                                    if (!valid(t) || (!keyboard && (hoverOffset != offset
+                                            || editor.diagnosticMessageAt(editor.offsetBounds(offset).getLocation()) != null))
                                             || selected != null && !Objects.equals(selected, choices.getSelectedValue())) return;
                                     sample(documentationTimes, duration);
                                     if (docs == null) {

@@ -20,6 +20,7 @@ public final class Settings {
     public String formatter = dev.turboj.formatting.StandardFormatters.DEFAULT.id();
     public boolean isolated = false;
     public boolean autoClose = true;
+    public boolean automaticJavaCompletion = true;
     public boolean formatOnSave = false;
     public boolean autoTest = false;
     public boolean autoRunOnSave = false;

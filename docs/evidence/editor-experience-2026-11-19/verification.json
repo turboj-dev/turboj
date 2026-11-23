@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-19",
+  "baseCommit": "30de374e97e574b6803021a6ef99255c377ef486",
+  "workingTree": "Includes local editor fixes; unrelated examples and missing historical build artifacts left untouched.",
+  "artifactSha256": "c381ac56f300d400555abb66d40cb0bdc1e0d78c0e7ad056425271d22b971dc7",
+  "suites": [
+    {
+      "suite": "dev.turboj.ui.DiagnosticHoverTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "f77088656a889de3be8538ff8e14b89720dad35ae18156462e908d57c651abe3"
+    },
+    {
+      "suite": "dev.turboj.ui.EditorIntelligenceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "5a78a074a61b3b2cd639e33edc05db6f0dfc05fb1cc22ca0cf35bd0d18dd2ede"
+    },
+    {
+      "suite": "dev.turboj.intelligence.CompletionCoordinatorTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "e223d2382276e1b834b442558a829bbc9c792766d891e73d353a182f008e304e"
+    },
+    {
+      "suite": "dev.turboj.templates.LiveTemplatesTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "2c564178de69ffb27d66a41b1ef577254eab133f7b5a95c8573710d3743a33e0"
+    },
+    {
+      "suite": "dev.turboj.templates.LiveTemplateSemanticTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "20faa8b15468ecd3be33c354e4b457dcccc89381126216d56980a770e26a4401"
+    },
+    {
+      "suite": "dev.turboj.compiler.JavacCompilerBackendTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "da76da65a107b0206c51a1d42c5fce4f8fdee72387d98043ed0a99473c4fc505"
+    },
+    {
+      "suite": "dev.turboj.compiler.WorkspaceCompilationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "12a03907b886384ded3667258a555039c1e18e33af2f5685147db4b79a00e078"
+    },
+    {
+      "suite": "dev.turboj.compiler.ContinuousCompilerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "93b2b54684a782a7e355ebe87a2d4fa684dcc783457a093cb73d7bfa85bc76c7"
+    },
+    {
+      "suite": "dev.turboj.refactorj.runtime.ExtendedClassicIT",
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "b442fd610f06e8800cec2bc7748c08c1e653d52c14d7bb4dc565cc3ab2e10951"
+    },
+    {
+      "suite": "dev.turboj.refactorj.runtime.KeyboardJavaIT",
+      "tests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportSha256": "fc35fdf29485d5ee18a09be8c260324b291b11b9173808cb19a2c2559816be60"
+    }
+  ],
+  "native": {
+    "AutomaticCompletionSmoke": "PASS, exit 0: real JDT, native owned TurboFrame, isolated settings, injected Swing keys; dot and identifier auto lists, lambda String.strip, nonNullValues, fast prefix updates, Enter/Tab, arrows/Escape, undo, default/legacy preference and false persistence, explicit completion while disabled. Final rerun with complete key press/typed/release sequences also PASS, exit 0.",
+    "LiveTemplatePrecedenceSmoke": "PASS, exit 0: all four keymaps, exact template Tab acceptance with deterministic AI ghost fixture, matching list, Enter/arrows/Escape, focus restoration. No paid AI calls.",
+    "DiagnosticHoverSmoke": "Earlier hover-only artifact PASS; see diagnostic-hover-2026-11-19 evidence. Warning rendering tested on current artifact by DiagnosticHoverTest."
+  },
+  "warnings": "Real javac raw/unchecked diagnostics; precise source tooltip and visible rendered underline; diamond control has no warnings. Explicit -Xlint/-nowarn/-Werror policies preserved.",
+  "inline": "Real JDT InlineVariable of charAt initializer into adjacent computeIfAbsent; resulting source compiled and transaction round-trip tested. Unsafe duplicated effects, conditional use and effectful receiver rejected.",
+  "boundaries": [
+    "No exhaustive reactor or physical keyboard/IME walkthrough this turn.",
+    "Native checks use synthetic Swing events, not physical keyboard.",
+    "Existing semantic proposal ranking preserved; no new predictive ranking.",
+    "Initial native harness failures included display-signature versus insertion-text assertions and incomplete key sequences; corrected harness sends key release. Some startup automatic-list runs failed; final complete run passed.",
+    "No commit, push or deployment."
+  ],
+  "commands": [
+    "./mvnw -o -pl core -Dtest=JavacCompilerBackendTest,WorkspaceCompilationTest,ContinuousCompilerTest test",
+    "./mvnw -o -pl refactorj/refactorj-runtime -Dtest=ExtendedClassicIT,KeyboardJavaIT test",
+    "./mvnw -o -pl app -Dtest=DiagnosticHoverTest,EditorIntelligenceTest,CompletionCoordinatorTest,LiveTemplatesTest,LiveTemplateSemanticTest package",
+    "java --enable-native-access=ALL-UNNAMED -cp app/target/test-classes:app/target/turboj-app.jar dev.turboj.app.AutomaticCompletionSmoke",
+    "java --enable-native-access=ALL-UNNAMED -cp app/target/test-classes:app/target/turboj-app.jar dev.turboj.app.LiveTemplatePrecedenceSmoke"
+  ],
+  "package": {
+    "path": "target/editor-experience-2026-11-19/TurboJ.app",
+    "verification": "ad-hoc signature and package receipt PASS",
+    "receiptSha256": "053f4b906b5dddcc2b45a32a208aed9685cabb6cd2110a93184487578634d849",
+    "note": "Final test-driver-only change to emit full typed-key sequences occurred after packaging; production source and tested JAR unchanged."
+  }
+}

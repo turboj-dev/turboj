@@ -1,0 +1,4 @@
+PASS typed dot and filtered strip
+Exception in thread "main" java.lang.AssertionError: manual remains available when disabled
+	at dev.turboj.app.AutomaticCompletionSmoke.await(AutomaticCompletionSmoke.java:102)
+	at dev.turboj.app.AutomaticCompletionSmoke.main(AutomaticCompletionSmoke.java:53)

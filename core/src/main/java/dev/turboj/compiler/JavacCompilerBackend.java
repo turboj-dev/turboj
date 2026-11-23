@@ -84,6 +84,11 @@ public final class JavacCompilerBackend implements CompilerBackend {
             }
         }
         values.addAll(List.of("-proc:none", "-g", "-encoding", encoding));
+        // Provide source-positioned generic warnings for the editor. Explicit project warning
+        // policies (including -Werror) retain their original compilation semantics.
+        if (compilerArguments.stream().noneMatch(a -> a.startsWith("-Xlint")
+                || a.equals("-nowarn") || a.equals("-Werror")))
+            values.add("-Xlint:unchecked,rawtypes");
         values.addAll(safeCompilerArguments(compilerArguments));
         if (preview) values.add("--enable-preview");
         if (!modulePath.isEmpty()) values.addAll(List.of("--module-path", String.join(java.io.File.pathSeparator, modulePath.stream().map(Path::toString).toList())));
