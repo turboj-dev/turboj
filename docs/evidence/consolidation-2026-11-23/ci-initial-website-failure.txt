@@ -1,0 +1,27 @@
+website	Run npm run build	﻿2026-11-23T08:51:05.0345266Z ##[group]Run npm run build
+website	Run npm run build	2026-11-23T08:51:05.0345629Z ^[[36;1mnpm run build^[[0m
+website	Run npm run build	2026-11-23T08:51:05.0371847Z shell: /usr/bin/bash -e {0}
+website	Run npm run build	2026-11-23T08:51:05.0372153Z ##[endgroup]
+website	Run npm run build	2026-11-23T08:51:05.1058892Z
+website	Run npm run build	2026-11-23T08:51:05.1059541Z > turboj-website@1.0.0 build
+website	Run npm run build	2026-11-23T08:51:05.1061953Z > npm run themes && npm run assets && astro build
+website	Run npm run build	2026-11-23T08:51:05.1062472Z
+website	Run npm run build	2026-11-23T08:51:05.1764770Z
+website	Run npm run build	2026-11-23T08:51:05.1765412Z > turboj-website@1.0.0 themes
+website	Run npm run build	2026-11-23T08:51:05.1765901Z > node scripts/export-themes.mjs
+website	Run npm run build	2026-11-23T08:51:05.1766088Z
+website	Run npm run build	2026-11-23T08:51:05.2283016Z Exported 103 native catalog themes, 3 primary palettes (35fc8b259eee).
+website	Run npm run build	2026-11-23T08:51:05.2945841Z
+website	Run npm run build	2026-11-23T08:51:05.2946449Z > turboj-website@1.0.0 assets
+website	Run npm run build	2026-11-23T08:51:05.2947052Z > node scripts/prepare-assets.mjs
+website	Run npm run build	2026-11-23T08:51:05.2947236Z
+website	Run npm run build	2026-11-23T08:51:05.3594306Z file:///home/runner/work/turboj/turboj/website/scripts/export-keyboard-reference.mjs:49
+website	Run npm run build	2026-11-23T08:51:05.3595658Z       throw new Error(`Stale keyboard reference: ${file}. Rerun the native KeyboardRegistryAudit before building the website.`);
+website	Run npm run build	2026-11-23T08:51:05.3597296Z             ^
+website	Run npm run build	2026-11-23T08:51:05.3597680Z
+website	Run npm run build	2026-11-23T08:51:05.3598669Z Error: Stale keyboard reference: app/src/main/java/dev/turboj/app/MenuLayout.java. Rerun the native KeyboardRegistryAudit before building the website.
+website	Run npm run build	2026-11-23T08:51:05.3600069Z     at exportKeyboardReference (file:///home/runner/work/turboj/turboj/website/scripts/export-keyboard-reference.mjs:49:13)
+website	Run npm run build	2026-11-23T08:51:05.3601311Z     at async file:///home/runner/work/turboj/turboj/website/scripts/prepare-assets.mjs:8:1
+website	Run npm run build	2026-11-23T08:51:05.3601928Z
+website	Run npm run build	2026-11-23T08:51:05.3602181Z Node.js v22.23.4
+website	Run npm run build	2026-11-23T08:51:05.3728201Z ##[error]Process completed with exit code 1.
