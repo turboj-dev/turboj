@@ -63,6 +63,11 @@ public final class KeyboardDefaults {
             BB run.context
             BS run.onSave
             BD stop
+            # Y: JX development
+            YA jx.start
+            YB jx.stop
+            YC jx.preview
+            YD jx.stopPreview
             # J: JShell and console
             JC clear
             JA console.cancelCommand

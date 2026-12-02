@@ -1,13 +1,18 @@
 {
+  "generatedfiles": {
+    "docs/keyboard-command-inventory.md": "6510c2d53edbed9814774deb15906e48a20df2cfaf3d6555446bfce6f5c6b375",
+    "docs/keyboard-conflicts.md": "c0970f69c55cd209cdd0939647fbb3fca366710c16c288f00a88a09fc93af6f1",
+    "docs/keyboard-shortcut-reference.md": "b42097d5e5fb21542b2eb506b94bb10cb1d41dc17f140d0b8a9b1c531ac8b780"
+  },
   "aliases": 29,
   "files": {
     "app/src/main/java/dev/turboj/ai/AICompletionController.java": "24b8ec1219b45c327b152ca5582a8534f56db39a8a859d92971aa730a0f191f7",
     "app/src/main/java/dev/turboj/ai/AISettingsDialog.java": "197c21518d0bdc7884acdea5ed477ab2e7b4fcfe6d15825733696140432916f4",
     "app/src/main/java/dev/turboj/ai/CredentialStore.java": "b897fd1de454a72c628f6b0711bcaa350dc745924b7106e2414b8ca1bec1ef10",
     "app/src/main/java/dev/turboj/ai/MacKeychainCredentialStore.java": "b20717eab42703853ca0536b53ad8b956d8f9301cd6b49a164a8740aff42feef",
-    "app/src/main/java/dev/turboj/app/KeyboardDefaults.java": "db870cfac79c1e8acabb38b718490f642a5b8e25cef69a7f54f3b4d57e0bf746",
-    "app/src/main/java/dev/turboj/app/MenuLayout.java": "25af27af48767d004f9cfc3542fd91894e0efbd5bfe6afda3001aeebe635bbd2",
-    "app/src/main/java/dev/turboj/app/TurboFrame.java": "4ab8654f82c3c9743eb8f7a3442792f8ccc416dcf6dd1403106aac3e9aa40a91",
+    "app/src/main/java/dev/turboj/app/KeyboardDefaults.java": "e6022a58a00049d50249994c6b7999cac0ba0122393aa33a548043cb5a4580e0",
+    "app/src/main/java/dev/turboj/app/MenuLayout.java": "705d4463d84d661976b29405be90a4c0e2e52044f0c359dfe771d12bdf25b3c7",
+    "app/src/main/java/dev/turboj/app/TurboFrame.java": "a09accf1fd7318c4063c44f04011587084f2fb972e6f7d8f5101d023df3eb112",
     "app/src/main/java/dev/turboj/app/TurboJ.java": "5c501cae3b519e650f8202dcf1b1e65c59ff879a6536afcffc8065eec3a4443c",
     "app/src/main/java/dev/turboj/config/SafeFiles.java": "eb56963290a877b01f2da66287bebffde369ea2cfb79e46fc326955e01b10fb7",
     "app/src/main/java/dev/turboj/config/SessionRecovery.java": "239b2c99a3ce0e36a135f3e462a38ff3b20cb8856ed2fc9b326a3758e33d55a3",
@@ -32,7 +37,8 @@
     "app/src/main/java/dev/turboj/project/ExplorerActions.java": "7d95899fbf88a1b69a5c9bb48a842226d4cf91fed87ed7a74a4188c60f8d082a",
     "app/src/main/java/dev/turboj/project/FirstLaunchForms.java": "f1b847f724b41f3c2d8514a8549ef7f9004397027b9fc8d0a64132b46ec0cf75",
     "app/src/main/java/dev/turboj/project/FirstLaunchProjects.java": "962d81d30d83d5da5034cb1a448d1448f7a2d3b5e1293c9eb94790a28a5bc1f6",
-    "app/src/main/java/dev/turboj/project/MavenProjectController.java": "2e4452e8ea08c7d170185710461e315d89d3ffb74cf2e40b8039acfd8541c182",
+    "app/src/main/java/dev/turboj/project/JxPreviewController.java": "802d4e1ae03c465cc86a9ccb8ce8a897ee66609441cdffe54d80973f4d7936c2",
+    "app/src/main/java/dev/turboj/project/MavenProjectController.java": "ef977e928b2a44c0bc657f01a274b767db450b35d3d9ace8c85df1b411a3ed51",
     "app/src/main/java/dev/turboj/project/MavenRunTargets.java": "243cff1bdcae59f37aa55a1a3f36ee029ec359dd2d2e97876957e8e7b169b736",
     "app/src/main/java/dev/turboj/project/PlainProjectCompiler.java": "47714aeeb440329134d8dd54b65342c1dcf0577ea9f9bf2fbf957e7e0ee12e1e",
     "app/src/main/java/dev/turboj/project/ProjectFiles.java": "f9c0b4245de7e2133327fe8fafbd90b4ddf6295052660745dc1a533a277d70c5",
@@ -62,7 +68,7 @@
     "app/src/main/java/dev/turboj/ui/AsciiChrome.java": "e2bffc17c1db72d9aa66a942866ae386639d59f5e1991796928bf0e98fcbf395",
     "app/src/main/java/dev/turboj/ui/AsciiMenuBar.java": "5440bc137efc6be8bbc107dfe6baef191f1e52f00d87e210f272fb32cd71a950",
     "app/src/main/java/dev/turboj/ui/ConsolePane.java": "d3ae2cd28e5f74ea0e6d91b0a2b303bdd04affddf58172d59bba64b8956a2a1e",
-    "app/src/main/java/dev/turboj/ui/EditorComponent.java": "54a1827c46bd4ed434998b30bdb6f31ea8bca5e8416ef0cf661813d1e26ade17",
+    "app/src/main/java/dev/turboj/ui/EditorComponent.java": "6874dc6e108c39055534ea701388b7c4a0ea6f573a0f2d0fd3d9b67c54db9cc9",
     "app/src/main/java/dev/turboj/ui/FindReplaceDialog.java": "383a7e80a870fcb01d20dd904fab181a272e013c522db91a41da7ac285f5e267",
     "app/src/main/java/dev/turboj/ui/InFramePopupFactory.java": "014e90169e1d83022f2fde1bd9770bbcee16d827b489946bf1464cbc8887c361",
     "app/src/main/java/dev/turboj/ui/MenuStyler.java": "25d442d66ca0cddc1d9f953d06132238a71347d6ea9e5cbfbcc80dc53bf06050",
@@ -129,13 +135,8 @@
     "refactorj/refactorj-api/src/main/java/dev/turboj/refactorj/api/Requests.java": "7d64702d03262781105dd8b9da6f13b4e3cc26072473b79e272beeda19e744a8",
     "refactorj/refactorj-api/src/main/java/dev/turboj/refactorj/api/SourceInventory.java": "3a0f1e47534a69f15a6cd29259da4e4b48055b7bac437bc11039766911929cba"
   },
-  "artifactSha256": "eed41adaeef8082490ec5c9666745f3e9b8b5c6d9056636167103558410aa682",
-  "generatedAt": "2026-11-23T09:00:04.268502Z",
-  "commands": 312,
-  "schema": 1,
-  "generatedfiles": {
-    "docs/keyboard-command-inventory.md": "ea8de0367554f720f4f7d9bf87077a4da9484852863e09484bafd6d574e4fc6b",
-    "docs/keyboard-conflicts.md": "129387654a4e58a1b66685e6737364eaf955ffbc7ad0efbbaafcfaf2f7e50a3f",
-    "docs/keyboard-shortcut-reference.md": "b7bd1038f5af105cc7a897576cb63a279d3d8b45e36966c545f06ae09cab3d07"
-  }
+  "artifactSha256": "be9a0d95dd2fb60a3e0c65a14e93acdd9a0aa2433147f82af62a8d3e24c3f566",
+  "generatedAt": "2026-12-02T07:46:13.053769Z",
+  "commands": 316,
+  "schema": 1
 }

@@ -123,6 +123,28 @@ public final class TurboFrame extends JFrame {
     };
     private volatile long keymapPreferenceVersion;
     private final Map<Path, Buffer> buffers = new LinkedHashMap<>();
+    private final dev.turboj.project.JxPreviewController jxPreview = new dev.turboj.project.JxPreviewController(
+            new dev.turboj.project.JxPreviewController.Host() {
+                @Override public List<dev.turboj.project.JxPreviewController.Document> documents(Path module) {
+                    rememberBuffer();
+                    var result = new ArrayList<dev.turboj.project.JxPreviewController.Document>();
+                    for (Buffer buffer : buffers.values()) {
+                        Path path = buffer.file();
+                        if (path == null || !path.startsWith(module)
+                                || !jx.development.PreviewProtocol.sourcePath(module.relativize(path).toString().replace('\\', '/'))) continue;
+                        var document = buffer.state().document();
+                        result.add(new dev.turboj.project.JxPreviewController.Document(path, document.version(),
+                                document.version() != buffer.savedVersion(), document::toString));
+                        if (result.size() > 64) break;
+                    }
+                    return List.copyOf(result);
+                }
+                @Override public void diagnostics(Map<Path, List<CompilerDiagnostic>> values, Map<Path, Long> versions) {
+                    editor.setPreviewDiagnostics(file != null && Objects.equals(versions.get(file), editor.version())
+                            ? values.getOrDefault(file, List.of()) : List.of());
+                }
+                @Override public void status(String message, boolean error) { note(message, error); }
+            });
     private final Map<Path, SourceEncoding.Encoding> fileEncodings = new ConcurrentHashMap<>();
     private final Set<Path> externalSourceFiles = new HashSet<>();
     private final NavigationHistory<Visit> navigation = new NavigationHistory<>();
@@ -1986,6 +2008,11 @@ public final class TurboFrame extends JFrame {
             if (id.equals("project.processors") && (!isJavaBuffer() || file == null || maven.workspace() == null || maven.workspace().moduleFor(file).isEmpty()))
                 return Availability.disabled("Focus Java source in a Maven module");
         }
+        if (id.startsWith("jx.") && !id.equals("jx.stopPreview")) {
+            if (maven.importRequest() == null || file == null) return Availability.disabled("Open a source in a Maven project");
+            if (id.equals("jx.start") && maven.lifecycleRunning()) return Availability.disabled("A Maven development or build process is already running");
+            if (id.equals("jx.stop") && !maven.lifecycleRunning()) return Availability.disabled("No Maven development process is running");
+        }
         if (closing)
             return Availability.disabled("The application is closing");
         Set<String> edits = Set.of("undo", "redo", "cut", "paste", "indent", "unindent", "comment",
@@ -2146,6 +2173,17 @@ public final class TurboFrame extends JFrame {
         command("project.findModule", "Find Module…", () -> maven.findFile(true));
         command("maven.refresh", "Refresh Dependencies", () -> maven.reload(true));
         command("maven.stop", "Stop Maven Build", maven::cancelLifecycle);
+        command("jx.start", "Start JX Development Server", () -> {
+            if (file == null || !maven.requireTrust()) return;
+            Path source = file;
+            saveAllBuffers(new ArrayList<>(dirtyBufferKeys()), 0, editor.document(),
+                    () -> jxPreview.developmentModule(source, maven.projectRoot(), maven::runJxDevelopment));
+        });
+        command("jx.stop", "Stop JX Development Server", () -> { jxPreview.stop(); maven.cancelLifecycle(); });
+        command("jx.preview", "Preview Unsaved JX Changes", () -> {
+            if (maven.requireTrust()) jxPreview.start(file, maven.projectRoot());
+        });
+        command("jx.stopPreview", "Stop Unsaved JX Preview", jxPreview::stop);
         for (String goal : List.of("validate", "compile", "test", "package", "verify", "install", "clean", "dependency:tree", "help:effective-pom"))
             command("maven.build." + goal, "Maven " + goal, () -> maven.runLifecycle(goal));
         command("maven.build.custom", "Run Maven Goal…", () -> maven.runLifecycle(null));
@@ -4618,6 +4656,7 @@ public final class TurboFrame extends JFrame {
         if (pendingAnalysis != null) pendingAnalysis.cancel(false);
         if (pendingRecovery != null) pendingRecovery.cancel(false);
         liveTemplates.close();
+        jxPreview.close();
         worker.close();
         if (programWorker != worker) programWorker.close();
         projectWorkers.values().forEach(WorkerClient::close);

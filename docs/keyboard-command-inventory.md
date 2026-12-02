@@ -154,6 +154,10 @@ The Test column identifies the relevant suite; actual execution and limits are i
 | `java.overrideMethods` | Java Structure | Ctrl+Cmd+K, G, O | Ctrl+Cmd+K, G, O | Ctrl+Cmd+K, G, O | Ctrl+Cmd+K, G, O | Implemented; available | KeyboardJavaIT / KeyboardWorkflowSmoke |
 | `java.surroundIf` | Java Structure | Ctrl+Cmd+K, G, F | Ctrl+Cmd+K, G, F | Ctrl+Cmd+K, G, F | Ctrl+Cmd+K, G, F | Implemented; available | KeyboardJavaIT / KeyboardWorkflowSmoke |
 | `java.surroundTryFinally` | Java Structure | Ctrl+Cmd+K, G, K | Ctrl+Cmd+K, G, K | Ctrl+Cmd+K, G, K | Ctrl+Cmd+K, G, K | Implemented; available | KeyboardJavaIT / KeyboardWorkflowSmoke |
+| `jx.preview` | Edit | Ctrl+Cmd+K, Y, C | Ctrl+Cmd+K, Y, C | Ctrl+Cmd+K, Y, C | Ctrl+Cmd+K, Y, C | Implemented; Open a source in a Maven project | KeyboardWorkflowSmoke + existing controller suites; see audit |
+| `jx.start` | Edit | Ctrl+Cmd+K, Y, A | Ctrl+Cmd+K, Y, A | Ctrl+Cmd+K, Y, A | Ctrl+Cmd+K, Y, A | Implemented; Open a source in a Maven project | KeyboardWorkflowSmoke + existing controller suites; see audit |
+| `jx.stop` | Edit | Ctrl+Cmd+K, Y, B | Ctrl+Cmd+K, Y, B | Ctrl+Cmd+K, Y, B | Ctrl+Cmd+K, Y, B | Implemented; Open a source in a Maven project | KeyboardWorkflowSmoke + existing controller suites; see audit |
+| `jx.stopPreview` | Edit | Ctrl+Cmd+K, Y, D | Ctrl+Cmd+K, Y, D | Ctrl+Cmd+K, Y, D | Ctrl+Cmd+K, Y, D | Implemented; available | KeyboardWorkflowSmoke + existing controller suites; see audit |
 | `keymap` | Settings | Cmd+COMMA | Shift+Cmd+L | Cmd+K, Cmd+S | Cmd+K | Implemented; available | KeyboardWorkflowSmoke + existing controller suites; see audit |
 | `keymap.assignMissing` | Settings | Ctrl+Cmd+K, K, A | Ctrl+Cmd+K, K, A | Ctrl+Cmd+K, K, A | Ctrl+Cmd+K, K, A | Implemented; available | KeyboardWorkflowSmoke + existing controller suites; see audit |
 | `keymap.profile.eclipse-macos` | Settings | Ctrl+Cmd+K, K, E | Ctrl+Cmd+K, K, E | Ctrl+Cmd+K, K, E | Ctrl+Cmd+K, K, E | Implemented; available | ProfileSwitchTest / KeyboardProfileSmoke |

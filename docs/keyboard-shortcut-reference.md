@@ -60,6 +60,7 @@ Generated from the executable registry. Availability reflects the captured conte
 | moveLineUp | Move line up | Edit | Option+UP | editor; binding requires [editor] | Available | editor.moveLineUp, moveLineUp |
 | openFolder | Open Folder… | Edit | Ctrl+Cmd+K, F, F | Any | Available | openFolder |
 | paste | Paste | Edit | Cmd+V | Any | Available | paste |
+| jx.preview | Preview Unsaved JX Changes | Edit | Ctrl+Cmd+K, Y, C | Any | Open a source in a Maven project | jx preview |
 | run.configuration | Program Arguments and Standard Input… | Edit | Shift+Cmd+R | Any | Available | run configuration |
 | editor.toggleColumnSelection | Rectangular Selection from Selected Range | Edit | Ctrl+Cmd+K, S, J | editor | Available | editor toggleColumnSelection |
 | redo | Redo | Edit | Shift+Cmd+Z | Any | Nothing to redo | redo |
@@ -75,6 +76,9 @@ Generated from the executable registry. Availability reflects the captured conte
 | editor.smartHome | Smart Home | Edit | Cmd+LEFT / HOME | editor; binding requires [editor] | Available | editor smartHome |
 | editor.sortSelectedLines | Sort Selected Lines | Edit | Ctrl+Cmd+K, L, E | editor | Available | editor sortSelectedLines |
 | editor.splitLine | Split Line | Edit | Ctrl+Cmd+K, L, F | editor | Available | editor splitLine |
+| jx.start | Start JX Development Server | Edit | Ctrl+Cmd+K, Y, A | Any | Open a source in a Maven project | jx start |
+| jx.stop | Stop JX Development Server | Edit | Ctrl+Cmd+K, Y, B | Any | Open a source in a Maven project | jx stop |
+| jx.stopPreview | Stop Unsaved JX Preview | Edit | Ctrl+Cmd+K, Y, D | Any | Available | jx stopPreview |
 | editor.toggleBlockComment | Toggle Block Comment | Edit | Option+Cmd+SLASH | editor; binding requires [editor] | Available | editor toggleBlockComment |
 | comment | Toggle line comment | Edit | Cmd+SLASH | editor | Available | comment, editor.toggleLineComment |
 | editor.transposeCharacters | Transpose Characters | Edit | Ctrl+Cmd+K, E, F | editor | Available | editor transposeCharacters |
