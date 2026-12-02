@@ -122,6 +122,8 @@ Run packaging on the target architecture. The macOS bundle version is `1.0.10` b
 
 Planned work: [TODO](TODO.md).
 
+JX applications can use the explicit [development and unsaved-preview commands](docs/jx-development.md).
+
 ## Website
 
 The official static website lives in [`website/`](website/README.md), separately from the desktop build. It uses Astro, TypeScript and local assets. Build and browser/accessibility verification instructions are included there. Historical screenshots are preserved. Displayed timings belong to the identified recorded sessions: the original chapters and the separately captured native-command-line finale. They are not guaranteed performance.

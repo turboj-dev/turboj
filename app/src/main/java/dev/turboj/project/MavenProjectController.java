@@ -67,6 +67,7 @@ public final class MavenProjectController implements AutoCloseable {
     private ScheduledFuture<?> pending;
     private volatile MavenLifecycle.Execution execution;
     private boolean lifecycleStarting;
+    private final AtomicLong lifecycleRequests = new AtomicLong();
     private volatile boolean trusted;
     private Theme theme;
     private Path mavenExecutable;
@@ -570,6 +571,17 @@ public final class MavenProjectController implements AutoCloseable {
     }
 
     public void runLifecycle(String goal) {
+        runLifecycle(goal, null, true);
+    }
+
+    /** Called by the explicit JX development action after saving authored files.
+     * The selected coordinator is inside this trusted project; Maven retains
+     * ownership of startup, output and cancellation. */
+    public void runJxDevelopment(Path module) {
+        runLifecycle("dev.jx:jx-maven-plugin:0.1.0-SNAPSHOT:dev", module, false);
+    }
+
+    private void runLifecycle(String goal, Path selectedModule, boolean confirmCommand) {
         if (request == null || lifecycleRunning()) return;
         String actual = goal;
         if (actual == null) actual = EmbeddedOptionPane.showInputDialog(host.owner(), "Maven goals (space separated):", "verify");
@@ -579,44 +591,70 @@ public final class MavenProjectController implements AutoCloseable {
         Path root = value == null ? (request.project().getFileName().toString().equals("pom.xml") ? request.project().getParent() : request.project()) : value.root();
         Path javaHome = request.javaHome();
         if (javaHome == null && value != null) javaHome = value.modules().stream().map(module -> module.mainJava().javaHome()).filter(Objects::nonNull).findFirst().orElse(null);
-        var lifecycle = new MavenLifecycle.Request(root, goals, List.copyOf(request.activeProfiles()), javaHome, mavenExecutable, true, request.offline(), Duration.ofMinutes(30), request.userProperties(),
+        var lifecycle = new MavenLifecycle.Request(selectedModule == null ? root : selectedModule, goals, List.copyOf(request.activeProfiles()), javaHome, mavenExecutable, true, request.offline(),
+                confirmCommand ? Duration.ofMinutes(30) : Duration.ofHours(24), request.userProperties(),
                 request.userSettings(), request.globalSettings(), request.localRepository(), List.copyOf(request.inactiveProfiles()));
+        long lifecycleRequest = lifecycleRequests.incrementAndGet();
         lifecycleStarting = true; host.stateChanged();
         worker.execute(() -> {
             try {
+                if (selectedModule != null && !selectedModule.toRealPath().startsWith(root.toRealPath()))
+                    throw new java.io.IOException("JX development must run within the trusted Maven project");
                 var description = MavenLifecycle.inspect(lifecycle);
                 SwingUtilities.invokeLater(() -> {
-                    if (closed) { lifecycleStarting = false; return; }
+                    if (closed || lifecycleRequest != lifecycleRequests.get()) return;
                     String details = "Command: " + String.join(" ", description.command()) + "\nDirectory: " + description.workingDirectory()
                             + "\nMaven: " + description.distribution() + "\nJDK: " + description.javaHome() + "\nProfiles: " + description.profiles();
                     for (Diagnostic diagnostic : description.diagnostics()) host.notice(diagnostic.code() + ": " + diagnostic.message() + "\n", diagnostic.severity() == Severity.ERROR);
-                    if (EmbeddedOptionPane.showConfirmDialog(host.owner(), details, "Run Maven Build", JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) {
+                    if (confirmCommand && EmbeddedOptionPane.showConfirmDialog(host.owner(), details, "Run Maven Build", JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) {
                         lifecycleStarting = false; host.stateChanged(); return;
                     }
                     host.actionStart("Maven", String.join(" ", description.command()));
                     host.actionOutput(details.replaceFirst("^Command: [^\n]*\n", "") + "\n");
                     worker.execute(() -> {
                         try {
-                            if (closed) return;
+                            if (closed || lifecycleRequest != lifecycleRequests.get()) return;
                             var running = MavenLifecycle.start(lifecycle, host::actionOutput);
                             execution = running;
-                            if (closed) { running.cancel(); return; }
-                            SwingUtilities.invokeLater(() -> { if (closed) { running.cancel(); return; } lifecycleStarting = false; host.stateChanged(); });
+                            if (closed || lifecycleRequest != lifecycleRequests.get()) {
+                                running.cancel(); if (execution == running) execution = null; return;
+                            }
+                            SwingUtilities.invokeLater(() -> {
+                                if (closed || lifecycleRequest != lifecycleRequests.get()) { running.cancel(); return; }
+                                lifecycleStarting = false; host.stateChanged();
+                            });
                             running.completion().whenComplete((result, failure) -> SwingUtilities.invokeLater(() -> {
-                                if (closed) return;
+                                if (closed || lifecycleRequest != lifecycleRequests.get()) return;
                                 host.actionFinish(failure == null && result.success(), failure == null ? "exit " + result.exitCode()
                                         + (result.cancelled() ? " · cancelled" : "") + (result.timedOut() ? " · timed out" : "") : message(failure));
                                 if (execution == running) execution = null;
                                 host.stateChanged(); reload(false);
                             }));
-                        } catch (Exception error) { SwingUtilities.invokeLater(() -> { lifecycleStarting = false; host.stateChanged(); host.actionFinish(false, message(error)); }); }
+                        } catch (Exception error) { SwingUtilities.invokeLater(() -> {
+                            if (closed || lifecycleRequest != lifecycleRequests.get()) return;
+                            lifecycleStarting = false; host.stateChanged(); host.actionFinish(false, message(error));
+                        }); }
                     });
                 });
-            } catch (Exception error) { SwingUtilities.invokeLater(() -> { lifecycleStarting = false; host.stateChanged(); }); host.notice("Maven command: " + message(error) + "\n", true); }
+            } catch (Exception error) { SwingUtilities.invokeLater(() -> {
+                if (closed || lifecycleRequest != lifecycleRequests.get()) return;
+                lifecycleStarting = false; host.stateChanged(); host.notice("Maven command: " + message(error) + "\n", true);
+            }); }
         });
     }
 
-    public void cancelLifecycle() { if (execution != null) execution.cancel(); }
+    public void cancelLifecycle() {
+        // A running execution owns its completion and console footer. Invalidate
+        // only a pending launch, so Stop cannot start it later from the EDT queue.
+        var running = execution;
+        if (running != null) running.cancel();
+        else {
+            lifecycleRequests.incrementAndGet();
+            if (lifecycleStarting && !closed) host.actionFinish(false, "cancelled before launch");
+        }
+        lifecycleStarting = false;
+        if (!closed) host.stateChanged();
+    }
 
     public void showEffectivePom() {
         Workspace value = workspace; if (value == null) return;
@@ -864,7 +902,7 @@ public final class MavenProjectController implements AutoCloseable {
         closed = true; requests.incrementAndGet();
         if (pending != null) pending.cancel(false);
         if (watcher != null) watcher.close();
-        if (execution != null) execution.cancel();
+        cancelLifecycle();
         worker.shutdownNow();
         MavenJ current = engine;
         if (current != null) Thread.ofPlatform().daemon().name("mavenj-close").start(current::close);

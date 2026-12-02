@@ -20,6 +20,7 @@ class MenuLayoutTest {
         assertEquals(ids.size(), new HashSet<>(ids).size(), "a command appears in one menu only: " + ids);
         assertFalse(ids.contains("refactor.create-method") || ids.contains("refactor.add-import"), "problem-driven fixes are Quick Fix only");
         assertTrue(ids.containsAll(List.of("run", "make", "compile", "tests.current", "tests.all")), "Run holds the whole loop");
+        assertTrue(ids.containsAll(List.of("jx.start", "jx.stop", "jx.preview", "jx.stopPreview")));
         assertTrue(ids.containsAll(List.of("java.generateToString", "settings.general", "view.toggleExplorer", "keymap.profile.turboj-macos")));
         assertTrue(ids.containsAll(List.of("navigation.findReferences", "navigation.goToTest", "navigation.relatedTests")));
         assertTrue(MenuLayout.commandIds(List.of(menus.stream().filter(menu -> menu.title().equals("View")).findFirst().orElseThrow()))

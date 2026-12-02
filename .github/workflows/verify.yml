@@ -35,6 +35,16 @@ jobs:
           settings-path: ${{ runner.temp }}/turboj-publishing-settings
       # The wrapper uses .cache/m2, not setup-java's default ~/.m2 repository.
       # Keep acquisition explicit until a cache for the project paths is configured.
+      - name: Acquire pinned JX development SDK source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: lmrrcc/jx
+          ref: 0298a7058ff1d53a643accda437b298980b3511a
+          path: .cache/jx-development-sdk
+          persist-credentials: false
+      - name: Build candidate JX development SDK
+        working-directory: .cache/jx-development-sdk
+        run: ./mvnw --batch-mode --no-transfer-progress -pl jx-development -am "-Dmaven.repo.local=$GITHUB_WORKSPACE/.cache/m2" install
       - name: Capture build inputs
         run: python3 scripts/build-receipt.py begin
       - name: Verify build receipt guards
@@ -59,7 +69,7 @@ jobs:
           for package in api code file parser tree util; do
             java_options+=("--add-exports=jdk.compiler/com.sun.tools.javac.$package=ALL-UNNAMED")
           done
-          for check in QuickFixPopupSmoke TestOutputSmoke; do
+          for check in QuickFixPopupSmoke TestOutputSmoke JxDevelopmentSmoke; do
             timeout --kill-after=10s 210s xvfb-run --auto-servernum --server-args='-screen 0 1280x900x24' \
               java "${java_options[@]}" -cp app/target/test-classes:app/target/turboj-app.jar \
               "dev.turboj.app.$check" > "app/target/ci-native/$check.txt" 2>&1

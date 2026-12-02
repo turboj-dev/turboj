@@ -97,6 +97,9 @@ public final class EditorComponent extends JComponent
         return xmlSyntax ? XmlLexer.lex(text, state) : JavaLexer.lex(text, state);
     }
     private List<CompilerDiagnostic> diagnostics = List.of();
+    private List<CompilerDiagnostic> nativeDiagnostics = List.of(), previewDiagnostics = List.of();
+    private PieceTable previewDocument;
+    private long previewVersion;
     private final List<JavaLexer.Line> lexed = new ArrayList<>();
     private final List<String> lineTexts = new ArrayList<>();
     private final List<int[]> lineColumns = new ArrayList<>();
@@ -972,6 +975,19 @@ public final class EditorComponent extends JComponent
     }
 
     public void setDiagnostics(List<CompilerDiagnostic> diagnostics) {
+        nativeDiagnostics = List.copyOf(diagnostics);
+        updateDiagnostics();
+    }
+
+    /** Keep JX preview results separate from native Java analysis. */
+    public void setPreviewDiagnostics(List<CompilerDiagnostic> diagnostics) {
+        previewDiagnostics = List.copyOf(diagnostics); previewDocument = document; previewVersion = version();
+        updateDiagnostics();
+    }
+
+    private void updateDiagnostics() {
+        List<CompilerDiagnostic> diagnostics = previewDocument == document && previewVersion == version()
+                ? java.util.stream.Stream.concat(nativeDiagnostics.stream(), previewDiagnostics.stream()).toList() : nativeDiagnostics;
         if (this.diagnostics.equals(diagnostics)) return;
         if (isAIInlineCompletion()) {
             this.diagnostics = List.copyOf(diagnostics);
