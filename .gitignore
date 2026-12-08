@@ -17,3 +17,6 @@ node_modules/
 *.jfr
 .astro/
 .sites-runtime/
+nohup.out
+/examples/HelloWorld.java
+/benchmarks/results/gui-smoke-2026-10-26T*.md
