@@ -98,10 +98,10 @@ Prima di aggiornare questo file: **18 file modificati e 8 non tracciati**. Non s
 | Routing e menu | `app/src/main/java/dev/turboj/app/{TurboFrame,MenuLayout}.java`; `commandj/commandj-keymap/src/main/java/dev/turboj/commandj/keymap/BundledKeymaps.java` | Rivedere `run`/`run.context`, Eclipse e AutoRun |
 | Smoke modificati | `app/src/test/java/dev/turboj/app/{CherryNativeSmoke,OutputStatusSmoke}.java` | Eseguire sul nuovo artefatto, non dedurre PASS dalla presenza |
 | Riferimenti | `docs/{keyboard-shortcut-reference,menus-turboj,quick-fix-quick-assist,shortcuts}.md`; quattro PDF `docs/cheatsheets/` | Rigenerare dopo stabilizzazione comandi |
-| Esempi | `examples/{Calculator,Hello,SampleTest}.java`; Calculator/CalculatorTest in `examples/maven/` | Distinguere fixture deliberate e lavoro personale; nessun reset indiscriminato |
-| Nuovo harness | `app/src/test/java/dev/turboj/app/InlineTemplateAcceptance.java` | Rivedere, eseguire, versionare se pertinente |
-| Nuove evidenze | Cinque `benchmarks/results/gui-smoke-2026-10-26T*.md`; `docs/evidence/cherry-native/real-executions.json` | Verificare sorgente/build e conservare artefatti grezzi |
-| Nuovo esempio | `examples/HelloWorld.java` | Confermare ruolo e destinazione |
+| Esempi | `examples/{Calculator,Hello,SampleTest}.java`; Calculator/CalculatorTest in `examples/maven/` | Chiuso l'8 dicembre 2026: modifiche manuali locali scartate, file ripristinati alla versione in Git |
+| Harness rimosso | `app/src/test/java/dev/turboj/app/InlineTemplateAcceptance.java` | Bozza locale del 26 ottobre rimossa l'8 dicembre 2026: non passava sull'editor corrente ed è sostituita da `InlineTemplateSmoke` |
+| Nuove evidenze | Cinque `benchmarks/results/gui-smoke-2026-10-26T*.md`; `docs/evidence/cherry-native/real-executions.json` | Chiuso l'8 dicembre 2026: i cinque report senza SHA di build restano locali in `.gitignore`; `real-executions.json` versionato in `1308b62`, con le evidenze grezze dichiarate assenti |
+| Nuovo esempio | `examples/HelloWorld.java` | Chiuso l'8 dicembre 2026: copia di prova locale, in `.gitignore` |
 
 Le modifiche CLI Java, `NativeEvents`, test/fixture, `docs/native-ide-events.md`, provenienza e report Rust sono state consegnate nel sibling Cherry con `302325e8` il 16 novembre. Il riepilogo locale `real-executions.json` rimanda a otto directory `rawEvidence` in `/private/tmp`: al controllo del 14 novembre non sono più presenti. Metadati e hash non sostituiscono gli output grezzi perduti; il file non va pubblicato invariato come prova riproducibile. GOV-01/02 chiuse il 17 novembre: gli otto raw mancanti sono dichiarati non recuperabili e ritirati come prove riproducibili; 93 voci dei manifest successivi e due archivi risultano integri. Le nuove prove CH-01/02 conservano gli artefatti delle proprie sessioni, senza ricostruire quelle perdute. Il censimento corrente preserva 13 file locali preesistenti, classificati e verificati invariati nel [manifest P0](docs/evidence/p0-2026-11-17/preexisting-work.json); la tabella sopra resta una fotografia storica.
 
@@ -313,7 +313,7 @@ Fonti: [design](docs/keyboard-first-design.md), [audit](docs/keyboard-accessibil
 
 ### 6.3 Quick Fix, Eclipse e template
 
-Fonti: [Quick Fix](docs/quick-fix-quick-assist.md), [parità](docs/eclipse-workflow-parity.md), [accettazione](docs/first-launch-keyboard-acceptance.md), [template](docs/inline-templates.md), harness `QuickFixPopupSmoke`, `QuickFixPaletteTest`, `InlineTemplateAcceptance`.
+Fonti: [Quick Fix](docs/quick-fix-quick-assist.md), [parità](docs/eclipse-workflow-parity.md), [accettazione](docs/first-launch-keyboard-acceptance.md), [template](docs/inline-templates.md), harness `QuickFixPopupSmoke`, `QuickFixPaletteTest`, `InlineTemplateSmoke`.
 
 | ID | P | Stato | Attività e criterio di chiusura |
 | --- | --- | --- | --- |
@@ -695,7 +695,7 @@ Ispezionati stato Git, cronologia, documenti e punti di codice rilevanti; effett
 | Cherry Java | Nel sibling, directory `java/`: `./mvnw -q verify` con JDK previsto | Commit/diff del sibling e contratto associati agli esiti |
 | Cherry Rust | Nel suo workspace: `cargo test -p cherry-test -p cherry-test-core`, build/fmt secondo documentazione | Distinguere clone di controllo e sorgenti consegnati |
 | Cherry nativo | `java -cp app/target/test-classes:app/target/turboj-app.jar dev.turboj.app.CherryNativeSmoke ../cherry-test/java/cherry-test-cli/target/cherry-test-java.jar` | Desktop macOS, fixture/porte/processi posseduti, nuovi report/screenshot |
-| Smoke nativi | `QuickFixPopupSmoke`, `InlineTemplateAcceptance`, `OutputStatusSmoke`, `WorkspaceLayoutSmoke`, `InterfaceZoomSmoke` e harness first-launch | Verificare argomenti dei driver correnti; eseguirli, non soltanto compilarli; evitare contesa di focus |
+| Smoke nativi | `QuickFixPopupSmoke`, `InlineTemplateSmoke`, `OutputStatusSmoke`, `WorkspaceLayoutSmoke`, `InterfaceZoomSmoke` e harness first-launch | Verificare argomenti dei driver correnti; eseguirli, non soltanto compilarli; evitare contesa di focus |
 | Sito | In `website/`: `npm test`, `npm run check`, `npm run build` | Export temi/reference nativi coerenti, produzione locale |
 | Browser/hero | `npm run test:browser`, `npm run test:hero:browser`, `npm run test:performance` | Ambiente/base URL come in QA, payload/replay/temi/accessibilità |
 | Preview | In `website/`: `npm run preview` dopo build | Verifica locale, non deploy |
