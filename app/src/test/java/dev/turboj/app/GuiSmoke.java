@@ -82,6 +82,7 @@ public final class GuiSmoke {
                                                 'r'));
                         return null;
                     });
+            runUnsaved(frame);
             waitFor(
                     () ->
                             !frame.isRunning()
@@ -148,14 +149,10 @@ public final class GuiSmoke {
             waitFor(
                     () -> frame.buildStatus().contains("BUILD FAILED"),
                     "compiler failure diagnostics");
-            check(
-                    edt(
-                            () ->
-                                    !frame.isRunning()
-                                            && frame.console()
-                                                    .text()
-                                                    .contains("cannot find symbol")),
-                    "invalid bytecode executed or diagnostic missing");
+            // A compile failure is reported on the status line and writes nothing to the program output.
+            waitFor(() -> frame.statusBar().history().stream().anyMatch(m -> m.contains("failed · 1 error")), "compile failure on the status line");
+            check(edt(() -> frame.console().text()).isEmpty(), "a compile failure writes nothing to the output");
+            check(edt(() -> !frame.isRunning()), "invalid bytecode executed");
             note("PASS unresolved symbol blocks execution and reports javac diagnostic");
             edt(
                     () -> {
@@ -323,7 +320,7 @@ public final class GuiSmoke {
         waitFor(
                 () ->
                         frame.repl().text().contains("Session reset.")
-                                && findInput(frame.repl()).isEnabled(),
+                                && replReady(frame),
                 "cancel lazy REPL startup and reset");
         check(
                 System.nanoTime() - cancelStart < TimeUnit.SECONDS.toNanos(8),
@@ -356,7 +353,7 @@ public final class GuiSmoke {
                 });
         waitFor(
                 () ->
-                        findInput(frame.repl()).isEnabled()
+                        replReady(frame)
                                 && findInput(frame.repl())
                                         .getText()
                                         .startsWith("System.out.println"),
@@ -372,7 +369,7 @@ public final class GuiSmoke {
                     return null;
                 });
         waitFor(
-                () -> frame.repl().text().contains("\n12\n") && findInput(frame.repl()).isEnabled(),
+                () -> frame.repl().text().contains("\n12\n") && replReady(frame),
                 "evaluate selected expression");
         edt(
                 () -> {
@@ -394,7 +391,7 @@ public final class GuiSmoke {
         waitFor(
                 () ->
                         frame.repl().text().contains("\nStatement works!\n")
-                                && findInput(frame.repl()).isEnabled(),
+                                && replReady(frame),
                 "evaluate current syntax-aware statement");
         edt(
                 () -> {
@@ -408,7 +405,7 @@ public final class GuiSmoke {
                     frame.repl().reset();
                     return null;
                 });
-        waitFor(() -> findInput(frame.repl()).isEnabled(), "stop running REPL and reset");
+        waitFor(() -> replReady(frame), "stop running REPL and reset");
         submitRepl(frame, "6 * 7", "\n42\n");
         note(
                 "PASS Java REPL: lazy-start cancellation, persistent5×7=35, history, Tab"
@@ -429,11 +426,15 @@ public final class GuiSmoke {
                     input.postActionEvent();
                     return null;
                 });
-        waitFor(
-                () ->
-                        findInput(frame.repl()).isEnabled()
-                                && (expected == null || frame.repl().text().contains(expected)),
-                "REPL " + source);
+        try {
+            waitFor(
+                    () ->
+                            replReady(frame)
+                                    && (expected == null || frame.repl().text().contains(expected)),
+                    "REPL " + source);
+        } catch (AssertionError failure) {
+            throw new AssertionError(failure.getMessage() + "\nREPL:\n" + edt(() -> frame.repl().text()), failure);
+        }
     }
 
     private static void measureEditing(TurboFrame frame) throws Exception {
@@ -541,6 +542,12 @@ public final class GuiSmoke {
         return null;
     }
 
+    /** During an evaluation the REPL input keeps focus and is read-only, not disabled. */
+    private static boolean replReady(TurboFrame frame) {
+        JTextField input = findInput(frame.repl());
+        return input.isEnabled() && input.isEditable();
+    }
+
     private static JTextField findInput(Container root) {
         for (Component component : root.getComponents()) {
             if (component instanceof JTextField field) return field;
@@ -549,6 +556,30 @@ public final class GuiSmoke {
                 if (found != null) return found;
             }
         }
+        return null;
+    }
+
+    /** Run on a modified buffer asks "Save before Run"; No runs the buffer as it is. */
+    private static void runUnsaved(TurboFrame frame) throws Exception {
+        long end = System.nanoTime() + Duration.ofSeconds(5).toNanos();
+        while (System.nanoTime() < end) {
+            boolean answered = edt(() -> {
+                for (var dialog : dev.turboj.commandj.swing.OverlayHost.dialogs(frame)) {
+                    if (!"Save before Run".equals(dialog.getTitle())) continue;
+                    var no = button(dialog, "No");
+                    if (no != null) { no.doClick(); return true; }
+                }
+                return false;
+            });
+            if (answered || edt(frame::isRunning)) return;
+            Thread.sleep(20);
+        }
+    }
+
+    private static javax.swing.JButton button(java.awt.Component component, String text) {
+        if (component instanceof javax.swing.JButton button && text.equals(button.getText())) return button;
+        if (component instanceof java.awt.Container container)
+            for (var child : container.getComponents()) { var found = button(child, text); if (found != null) return found; }
         return null;
     }
 

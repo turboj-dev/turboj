@@ -243,6 +243,9 @@ public final class InteractiveRunSmoke {
                                         InputEvent.META_DOWN_MASK,
                                         KeyEvent.VK_R,
                                         'r'));
+                        // A real keyboard always releases the key; typed characters are ignored while a command key is held.
+                        input.dispatchEvent(
+                                new KeyEvent(input, KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_R, 'r'));
                         return null;
                     });
             waitFor(() -> !frame.console().text().contains("RESTART-MARKER"), "output cleared on restart");

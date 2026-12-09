@@ -83,7 +83,7 @@ public final class WorkspaceLayoutSmoke {
                             check(c.getFont().getSize()==size,"explorer "+c.getClass().getSimpleName()+" uses "+size+" points");
                     check(((JLabel)named(frame,"workspace-status")).getFont().getSize()==size,"footer uses "+size+" points");
                     for(JMenu menu:((AsciiMenuBar)frame.getJMenuBar()).allMenus())check(menu.getFont().getSize()==size,"menu "+menu.getText()+" uses "+size+" points");
-                    for(JComponent panel:List.of((JComponent)frame.editor().getParent(),(JComponent)frame.console().getParent(),frame.mavenProjects().panel())) {
+                    for(JComponent panel:List.of(framed(frame.editor()),framed(frame.console()),frame.mavenProjects().panel())) {
                         check(panel.getBorder() instanceof AsciiBorder,"workspace pane has one ASCII boundary");
                         var border=(AsciiBorder)panel.getBorder();
                         var field=AsciiBorder.class.getDeclaredField("line");field.setAccessible(true);
@@ -178,6 +178,14 @@ public final class WorkspaceLayoutSmoke {
     }
     private static Component named(Container root,String name){if(name.equals(root.getName()))return root;for(Component c:root.getComponents()){if(name.equals(c.getName()))return c;if(c instanceof Container container){var value=named(container,name);if(value!=null)return value;}}return null;}
     private static List<Component> descendants(Container root){List<Component> result=new ArrayList<>();for(Component c:root.getComponents()){result.add(c);if(c instanceof Container container)result.addAll(descendants(container));}return result;}
+    /** The pane that frames a component: Output shares its frame with the Tests and JShell tabs. */
+    private static JComponent framed(Component component) {
+        JComponent found=null;
+        for(Container c=component.getParent();c!=null&&!(c instanceof JRootPane);c=c.getParent())
+            if(c instanceof JComponent j&&j.getBorder() instanceof AsciiBorder){check(found==null,"workspace pane has one ASCII boundary");found=j;}
+        check(found!=null,"workspace pane has one ASCII boundary");
+        return found;
+    }
     private static void check(boolean valid,String message){if(!valid)throw new AssertionError(message);checks++;report.append("PASS ").append(message).append('\n');System.out.println("PASS "+message);}
     private static void command(TurboFrame frame,String id)throws Exception {
         var result=new CompletableFuture<CommandResult>();

@@ -132,7 +132,10 @@ public final class JUnitLibrarySmoke {
             Files.writeString(runTest, userSource);
             Files.writeString(run.resolve("Calculator.java"), "public class Calculator {}\n");
             open(runTest, 0);
-            await("build hint", () -> frame.console().text().contains("JUnit is not on this project's build path"));
+            // Background checks only mark the editor; an explicit build reports the hint on the status line, not in the output.
+            await("background failure", () -> frame.currentResult() != null && !frame.currentResult().success());
+            edt(() -> frame.compile(true, false));
+            await("build hint", () -> frame.statusBar().history().stream().anyMatch(m -> m.contains("JUnit is not on this project's build path")));
             SwingUtilities.invokeLater(() -> frame.commandRegistry().execute("tests.class",
                     dev.turboj.commandj.core.CommandContext.of("workspace", "editor", "editable")));
             await("Add JUnit 5 offer", () -> dev.turboj.commandj.swing.OverlayHost.dialogs(frame).stream()
@@ -141,7 +144,7 @@ public final class JUnitLibrarySmoke {
             await("bundled JUnit marker", () -> Files.isRegularFile(run.resolve(FirstLaunchProjects.JUNIT_MARKER)));
             await("import added", () -> frame.editor().getText().startsWith(IMPORT + "\n"));
             compiles(runTest);
-            System.out.println("PASS plain Java: the build output explains how to add JUnit; Run Test Class offers Add JUnit 5, Enter adds it and the test compiles");
+            System.out.println("PASS plain Java: the build status explains how to add JUnit; Run Test Class offers Add JUnit 5, Enter adds it and the test compiles");
 
             Path maven = session.resolve("maven");
             Path test = maven.resolve("src/test/java/demo/CalculatorTest.java");
