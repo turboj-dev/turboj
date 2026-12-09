@@ -233,7 +233,8 @@ class LocalModelManagerTest {
     }
 
     private static void await(java.util.function.BooleanSupplier condition) throws InterruptedException {
-        long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+        // 10 s was not enough for a crashed server's restart on the macOS Intel CI runner.
+        long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(30);
         while (System.nanoTime() < end) {
             if (condition.getAsBoolean()) return;
             Thread.sleep(20);
