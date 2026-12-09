@@ -103,9 +103,15 @@ RefactorJ/CommandJ/TurboTest integration, unified window, theme contrast and
 The desktop smoke harness exercises new buffer → compile → run → edit → run, actual diagnostics, themes, Stop, stdin and typing during compilation. After building:
 
 ```sh
-java --enable-native-access=ALL-UNNAMED -cp 'app/target/test-classes:app/target/turboj-app.jar' dev.turboj.app.GuiSmoke
-java --enable-native-access=ALL-UNNAMED -cp 'app/target/test-classes:app/target/turboj-app.jar' dev.turboj.app.IntelligenceSmoke
+SMOKE_OPTIONS="--enable-native-access=ALL-UNNAMED"
+for package in api code file parser tree util; do
+  SMOKE_OPTIONS="$SMOKE_OPTIONS --add-exports=jdk.compiler/com.sun.tools.javac.$package=ALL-UNNAMED"
+done
+java $SMOKE_OPTIONS -cp 'app/target/test-classes:app/src/test/resources:app/target/turboj-app.jar' dev.turboj.app.GuiSmoke
+java $SMOKE_OPTIONS -cp 'app/target/test-classes:app/src/test/resources:app/target/turboj-app.jar' dev.turboj.app.IntelligenceSmoke
 ```
+
+Classpath entry points do not inherit the `Add-Exports` of the application JAR's manifest; without these options google-java-format is skipped and formatter checks fail. `scripts/verify-keyboard-effects.sh` uses the same options.
 
 It opens a real window, emits `app/target/gui-smoke.txt` and paints the frame to `app/target/turboj-smoke.png`. This uses synthetic key events; it does not measure the operating system input queue or display scanout.
 

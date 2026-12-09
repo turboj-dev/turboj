@@ -536,6 +536,17 @@ Il rename `javafmt`→`formatj` è **FMT-03, SOSPESA**, subordinato alla famigli
 
 ## 7. Verifica e definizione di completamento
 
+### Controllo nativo dopo il commit JX — 8–9 dicembre 2026
+
+Eseguito su `main` con il servizio di sviluppo JX (`d1bc232` e successivi). Nessuna voce del registro è stata chiusa in base a questo controllo.
+
+- **Reactor:** `./mvnw install` PASS, 997 test / 143 suite, 0 failure/error, 2 skip (`MavenToolchainQualificationTest` senza JDK 17 locale; la CI lo esegue con Corretto 17).
+- **Smoke nativi PASS (29):** `JxDevelopmentSmoke`, `InlineTemplateSmoke`, `InterfaceZoomSmoke`, `AsciiChromeSmoke`, `OutputStatusSmoke`, `KeyboardEditingSmoke`, `ClipboardSmoke`, `CodeBlockMovementSmoke`, `ExplorerFilesSmoke`, `ThemeSmoke`, `OverlaySmoke`, `QuickFixPopupSmoke`, `IntelligenceSmoke`, `UsagesNavigationAcceptance`, `SourceTestNavigationAcceptance`, `KeyboardNavigationEffectsSmoke`, `KeyboardIntelligenceEffectsSmoke`, `DiagnosticHoverSmoke`, `KeyboardRefactoringEffectsSmoke`, `RefactoringSmoke`, `EclipseBasicsSmoke`, `RunTargetIsolationSmoke`, `TurboTestSmoke`, `TestOutputSmoke`, `KeyboardTestEffectsSmoke`, `SaveAutomationSmoke`, `PendingAutomationStopSmoke`, `OutputCommandKeyboardSmoke`, `KeyboardExecutionEffectsSmoke`.
+- **Condizioni dei due ultimi PASS:** `OutputCommandKeyboardSmoke` passa solo senza altre applicazioni in primo piano (non usa `NativeWindowTestSupport`); `KeyboardExecutionEffectsSmoke` richiede le opzioni `--add-exports` del compilatore, ora riportate nel README.
+- **FAIL ripetuto, da indagare (UI-03):** `KeyboardExplorerEffectsSmoke` si ferma al nono controllo: dopo l'Undo di una rinomina, `explorer.delete` non apre il dialogo di conferma. Il 17 novembre lo stesso smoke passava 12 controlli ([final-run](docs/evidence/key04-effects-2026-11-17/final-run/KeyboardExplorerEffectsSmoke.txt)); fallisce anche sul build `d5af8ed`, quindi precede il commit JX.
+- **FAIL di harness del 26 ottobre, senza PASS registrati a novembre:** `GuiSmoke` (non gestisce il dialogo «Save before Run» su Cmd+R), `InteractiveRunSmoke` (i tasti inviati alla console non arrivano al programma; da ricontrollare a mano per RUN-03), `JUnitLibrarySmoke` (attesa del suggerimento di build dopo tre controlli PASS), `WorkspaceLayoutSmoke` («workspace pane has one ASCII boundary»). Da aggiornare o rimuovere; falliscono anche su `d5af8ed`.
+- **Non eseguiti:** harness AI, Cherry, Maven, first-launch, recovery, formatter e gli altri `Keyboard*`; nessun log conservato nel repository.
+
 ### Sequenza di prodotto corrente — 18 novembre 2026
 
 **QUALIFICAZIONE LOCALE E CI COMPLETATA NEL PERIMETRO DICHIARATO:** avvii LaunchServices, misure comparabili e matrice/rapporto finale disponibili; [CI hosted finale PASS](https://github.com/turboj-dev/turboj/actions/runs/44378326946) su macOS Intel/Linux/sito. Il reactor finale ha eseguito **976 test / 141 suite, zero failure/error/skip**. Il collector originale includeva due risultati preesistenti di un esempio fuori reactor: il riepilogo corretto li esclude e conserva l’inventario originale per audit. Pacchetto/DMG e receipt schema 2 verificati: 123 file confrontati, codesign strict PASS. I controlli seguenti usano il JAR e runtime bundled finali, senza certificare hardware/IME o servizi non eseguiti.
